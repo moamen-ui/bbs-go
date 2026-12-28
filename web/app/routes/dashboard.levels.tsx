@@ -174,16 +174,16 @@ export default function DashboardLevelsRoute() {
           <table className="w-full min-w-[720px] text-sm">
             <thead className="bg-[var(--dashboard-panel-muted)] text-muted-foreground">
               <tr>
-                <th className="h-10 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+                <th className="h-10 px-3 text-start text-xs font-semibold tracking-wide uppercase">
                   {t("dashboard.fields.level")}
                 </th>
-                <th className="h-10 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+                <th className="h-10 px-3 text-start text-xs font-semibold tracking-wide uppercase">
                   {t("dashboard.fields.needExp")}
                 </th>
-                <th className="h-10 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+                <th className="h-10 px-3 text-start text-xs font-semibold tracking-wide uppercase">
                   {t("dashboard.fields.title")}
                 </th>
-                <th className="h-10 w-20 px-3 text-right text-xs font-semibold tracking-wide uppercase">
+                <th className="h-10 w-20 px-3 text-end text-xs font-semibold tracking-wide uppercase">
                   {t("dashboard.actions.title")}
                 </th>
               </tr>
@@ -237,7 +237,7 @@ export default function DashboardLevelsRoute() {
                         }
                       />
                     </td>
-                    <td className="h-11 px-3 py-2 text-right align-middle">
+                    <td className="h-11 px-3 py-2 text-end align-middle">
                       {canUpdate ? (
                         <Button
                           size="icon-sm"

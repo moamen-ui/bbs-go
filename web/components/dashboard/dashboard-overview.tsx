@@ -296,7 +296,7 @@ export function DashboardOverview() {
               rel="noreferrer"
             >
               {t("dashboard.overview.hero.openSite")}
-              <ArrowUpRightIcon className="size-4" />
+              <ArrowUpRightIcon className="size-4 rtl:-scale-x-100" />
             </a>
           </div>
 
@@ -453,7 +453,7 @@ export function DashboardOverview() {
                     {t(`dashboard.overview.quick.${key}`)}
                   </span>
                 </span>
-                <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted-foreground rtl:-scale-x-100" />
               </a>
             ))}
           </div>
@@ -491,18 +491,24 @@ export function DashboardOverview() {
                         className="rounded-md bg-muted/40 px-3 py-2"
                       >
                         <p className="line-clamp-1 text-sm">
-                          {item.title ||
-                            item.content ||
-                            item.nickname ||
-                            t("common.noData")}
+                          <bdi>
+                            {item.title ||
+                              item.content ||
+                              item.nickname ||
+                              t("common.noData")}
+                          </bdi>
                         </p>
                         {item.nickname || item.createTime ? (
                           <p className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted-foreground">
                             {item.nickname ? (
-                              <span>{item.nickname}</span>
+                              <span>
+                                <bdi>{item.nickname}</bdi>
+                              </span>
                             ) : null}
                             {formatDate(item.createTime) ? (
-                              <span>{formatDate(item.createTime)}</span>
+                              <span>
+                                <bdi>{formatDate(item.createTime)}</bdi>
+                              </span>
                             ) : null}
                           </p>
                         ) : null}

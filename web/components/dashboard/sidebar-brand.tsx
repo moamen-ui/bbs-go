@@ -29,7 +29,7 @@ export function SidebarBrand({
               className="size-full object-contain p-0.5"
             />
           </div>
-          <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
+          <div className="grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden">
             <span className="truncate font-semibold">{name}</span>
             <span className="truncate text-xs text-sidebar-foreground/60">
               {description}

@@ -121,7 +121,7 @@ function DashboardDialog({
         }}
       >
         {(allowFullscreen || showCloseButton) && (
-          <div className="absolute top-2 right-2 z-10 flex items-center gap-1">
+          <div className="absolute top-2 end-2 z-10 flex items-center gap-1">
             {allowFullscreen ? (
               <Button
                 type="button"

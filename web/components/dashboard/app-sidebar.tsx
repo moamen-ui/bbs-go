@@ -19,6 +19,7 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
+import { useDirection } from "@/components/ui/direction"
 import { useCurrentUser } from "@/components/app/app-provider"
 import { userHasPermission } from "@/lib/auth/roles"
 import { useI18n } from "@/lib/i18n/provider"
@@ -27,6 +28,7 @@ import { PERMISSIONS } from "@/lib/auth/permissions.generated"
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const currentUser = useCurrentUser()
   const { t } = useI18n()
+  const dir = useDirection()
 
   const data = {
     user: {
@@ -183,7 +185,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar
       collapsible="icon"
-      className="border-r bg-[var(--dashboard-panel)]"
+      side={dir === "rtl" ? "right" : "left"}
+      className="border-e bg-[var(--dashboard-panel)]"
       {...props}
     >
       <SidebarHeader>

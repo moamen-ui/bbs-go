@@ -335,7 +335,7 @@ function ArticleFeedItem({
           rel="noreferrer"
           className="line-clamp-2 min-w-0 text-base font-semibold hover:underline"
         >
-          {article.title || t("dashboard.topicFeed.untitled")}
+          <bdi>{article.title || t("dashboard.topicFeed.untitled")}</bdi>
         </a>
         <ArticleTag
           className={cn(
@@ -350,7 +350,7 @@ function ArticleFeedItem({
       <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_150px] md:items-center">
         <div className="min-w-0">
           {compactText(article.summary) ? (
-            <p className="line-clamp-3 w-full text-sm leading-6 text-muted-foreground">
+            <p className="line-clamp-3 w-full text-sm leading-6 text-muted-foreground rtl:[unicode-bidi:plaintext]">
               {compactText(article.summary)}
             </p>
           ) : null}
@@ -363,17 +363,21 @@ function ArticleFeedItem({
                 rel="noreferrer"
                 className="hover:text-foreground"
               >
-                {userName}
+                <bdi>{userName}</bdi>
               </a>
-              <span>{formatDateTime(article.createTime ?? null) || "-"}</span>
-              <span>ID: {article.id}</span>
+              <span>
+                <bdi>{formatDateTime(article.createTime ?? null) || "-"}</bdi>
+              </span>
+              <span>
+                ID: <bdi>{article.id}</bdi>
+              </span>
             </div>
             {article.tags?.length ? (
               <div className="flex flex-wrap items-center gap-1.5">
                 {article.tags.map((tag) =>
                   tag.name ? (
                     <ArticleTag key={tag.id || tag.name}>
-                      #{tag.name}
+                      <bdi>#{tag.name}</bdi>
                     </ArticleTag>
                   ) : null
                 )}
@@ -413,7 +417,7 @@ function ArticleFeedItem({
               variant="outline"
               onClick={() => onAction("audit")}
             >
-              <Undo2Icon />
+              <Undo2Icon className="rtl:-scale-x-100" />
               {t("dashboard.actions.audit")}
             </Button>
           ) : null}

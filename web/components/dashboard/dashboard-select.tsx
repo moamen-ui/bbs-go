@@ -98,7 +98,7 @@ export function DashboardSelect({
             className
           )}
         >
-          <span className="line-clamp-1 text-left">
+          <span className="line-clamp-1 text-start">
             {selectedLabel || placeholder}
           </span>
           {canClear ? (
@@ -247,7 +247,7 @@ export function DashboardMultiSelect({
             className
           )}
         >
-          <span className="line-clamp-1 text-left">
+          <span className="line-clamp-1 text-start">
             {selectedLabel || placeholder}
           </span>
           {selectedOptions.length ? (
@@ -326,7 +326,7 @@ function ComboboxOptionButton({
   return (
     <button
       type="button"
-      className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+      className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
       onClick={onSelect}
     >
       <CheckIcon

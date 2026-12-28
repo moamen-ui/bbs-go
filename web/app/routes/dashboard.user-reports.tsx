@@ -269,7 +269,11 @@ function ReportTargetPreview({ target }: { target: Record<string, unknown> }) {
 
   return (
     <>
-      {title ? <div className="font-medium">{String(title)}</div> : null}
+      {title ? (
+        <div className="font-medium">
+          <bdi>{String(title)}</bdi>
+        </div>
+      ) : null}
       {meta.length ? (
         <div className="text-xs text-muted-foreground">{meta.join(" · ")}</div>
       ) : null}

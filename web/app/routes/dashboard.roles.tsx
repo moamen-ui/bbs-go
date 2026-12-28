@@ -29,6 +29,7 @@ import {
 } from "@/lib/api/admin"
 import { userHasPermission } from "@/lib/auth/roles"
 import * as dashboardData from "@/components/dashboard/data/dashboard-data-route-utils"
+import { useDirection } from "@/components/ui/direction"
 import { useI18n } from "@/lib/i18n/provider"
 import { PERMISSIONS } from "@/lib/auth/permissions.generated"
 import { msgSuccess } from "@/lib/toast"
@@ -180,6 +181,7 @@ function RolePermissionDrawer({
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useI18n()
+  const dir = useDirection()
   const [permissions, setPermissions] = React.useState<RolePermissionRecord[]>(
     []
   )
@@ -284,7 +286,11 @@ function RolePermissionDrawer({
   }
 
   return (
-    <Drawer open={Boolean(role)} onOpenChange={onOpenChange} direction="right">
+    <Drawer
+      open={Boolean(role)}
+      onOpenChange={onOpenChange}
+      direction={dir === "rtl" ? "left" : "right"}
+    >
       <DrawerContent className="min-w-3xl">
         <DrawerHeader>
           <DrawerTitle>{t("dashboard.rolePermissions.title")}</DrawerTitle>

@@ -63,7 +63,7 @@ export function DashboardPagination({
         >
           {t("dashboard.pagination.previous")}
         </Button>
-        <span className="min-w-20 text-center">
+        <span className="min-w-20 text-center" dir="ltr">
           {page} / {pageCount}
         </span>
         <Button

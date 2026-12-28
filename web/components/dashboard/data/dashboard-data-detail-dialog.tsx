@@ -32,18 +32,21 @@ export function DashboardDataDetailDialog({
           </Button>
         </div>
         <div className="grid gap-4">
-          {fields.map((field) => (
-            <div key={field.key} className="grid gap-1.5">
-              <Label className="text-xs text-muted-foreground">
-                {field.label}
-              </Label>
-              <div className="min-h-9 rounded-md border bg-muted/20 px-3 py-2 text-sm">
-                {field.render
-                  ? field.render(record)
-                  : textValue(getDashboardDataValue(record, field.key))}
+          {fields.map((field) => {
+            const value = field.render
+              ? field.render(record)
+              : textValue(getDashboardDataValue(record, field.key))
+            return (
+              <div key={field.key} className="grid gap-1.5">
+                <Label className="text-xs text-muted-foreground">
+                  {field.label}
+                </Label>
+                <div className="min-h-9 rounded-md border bg-muted/20 px-3 py-2 text-sm">
+                  {typeof value === "string" ? <bdi>{value}</bdi> : value}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>

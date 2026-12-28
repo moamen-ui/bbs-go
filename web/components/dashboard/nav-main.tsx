@@ -94,7 +94,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   asChild
                   tooltip={item.title}
                   isActive={active}
-                  className="relative rounded-md data-[active=true]:bg-[var(--dashboard-accent-soft)] data-[active=true]:text-foreground data-[active=true]:shadow-xs data-[active=true]:before:absolute data-[active=true]:before:top-1.5 data-[active=true]:before:left-0 data-[active=true]:before:h-5 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:before:bg-[var(--dashboard-accent)]"
+                  className="relative rounded-md data-[active=true]:bg-[var(--dashboard-accent-soft)] data-[active=true]:text-foreground data-[active=true]:shadow-xs data-[active=true]:before:absolute data-[active=true]:before:top-1.5 data-[active=true]:before:start-0 data-[active=true]:before:h-5 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:before:bg-[var(--dashboard-accent)]"
                 >
                   <Link to={item.url}>
                     {Icon ? <Icon /> : null}
@@ -118,11 +118,11 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   <SidebarMenuButton
                     tooltip={item.title}
                     isActive={active}
-                    className="relative rounded-md data-[active=true]:bg-[var(--dashboard-accent-soft)] data-[active=true]:text-foreground data-[active=true]:shadow-xs data-[active=true]:before:absolute data-[active=true]:before:top-1.5 data-[active=true]:before:left-0 data-[active=true]:before:h-5 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:before:bg-[var(--dashboard-accent)]"
+                    className="relative rounded-md data-[active=true]:bg-[var(--dashboard-accent-soft)] data-[active=true]:text-foreground data-[active=true]:shadow-xs data-[active=true]:before:absolute data-[active=true]:before:top-1.5 data-[active=true]:before:start-0 data-[active=true]:before:h-5 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:before:bg-[var(--dashboard-accent)]"
                   >
                     {Icon ? <Icon /> : null}
                     <span>{item.title}</span>
-                    <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                    <ChevronRightIcon className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180 rtl:group-data-[state=open]/collapsible:rotate-90" />
                   </SidebarMenuButton>
                 </CollapsibleTrigger>
                 <CollapsibleContent>

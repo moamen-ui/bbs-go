@@ -330,7 +330,7 @@ function createFooterLink(): FooterLink {
 
 function formLabel(children: React.ReactNode) {
   return (
-    <FieldLabel className="w-full justify-start text-sm font-normal text-muted-foreground sm:justify-end sm:text-right">
+    <FieldLabel className="w-full justify-start text-sm font-normal text-muted-foreground sm:justify-end sm:text-end">
       {children}
     </FieldLabel>
   )
@@ -789,6 +789,7 @@ function CommonSettings({
       </Field>
       <Field label={s("common.baseURL")}>
         <Input
+          dir="ltr"
           value={getString(settings.baseURL)}
           placeholder={s("common.placeholder.baseURL")}
           onChange={(event) => update("baseURL", event.target.value)}
@@ -860,14 +861,14 @@ function SearchIndexSettings({
       </CardHeader>
       <CardContent className="grid gap-5 p-5">
         <div className="grid gap-2 sm:grid-cols-[184px_minmax(0,520px)] sm:gap-4">
-          <div className="text-sm font-medium text-muted-foreground sm:text-right">
+          <div className="text-sm font-medium text-muted-foreground sm:text-end">
             {s("search.indexedContent")}
           </div>
           <div className="text-sm">{s("search.indexedContentAll")}</div>
         </div>
         {showStatus ? (
           <div className="grid gap-2 sm:grid-cols-[184px_minmax(0,520px)] sm:gap-4">
-            <div className="text-sm font-medium text-muted-foreground sm:text-right">
+            <div className="text-sm font-medium text-muted-foreground sm:text-end">
               {s("search.status")}
             </div>
             <div className="grid gap-2">
@@ -909,7 +910,7 @@ function SearchIndexSettings({
           </div>
         ) : null}
         <div className="grid gap-2 sm:grid-cols-[184px_minmax(0,520px)] sm:gap-4">
-          <div className="text-sm font-medium text-muted-foreground sm:text-right">
+          <div className="text-sm font-medium text-muted-foreground sm:text-end">
             {s("search.operation")}
           </div>
           <div className="grid gap-3">
@@ -962,14 +963,14 @@ function SitemapSettings({
       </CardHeader>
       <CardContent className="grid gap-5 p-5">
         <div className="grid gap-2 sm:grid-cols-[184px_minmax(0,520px)] sm:gap-4">
-          <div className="text-sm font-medium text-muted-foreground sm:text-right">
+          <div className="text-sm font-medium text-muted-foreground sm:text-end">
             {s("sitemap.content")}
           </div>
           <div className="text-sm">{s("sitemap.contentAll")}</div>
         </div>
         {showStatus ? (
           <div className="grid gap-2 sm:grid-cols-[184px_minmax(0,520px)] sm:gap-4">
-            <div className="text-sm font-medium text-muted-foreground sm:text-right">
+            <div className="text-sm font-medium text-muted-foreground sm:text-end">
               {s("sitemap.status")}
             </div>
             <div className="grid gap-2">
@@ -993,7 +994,7 @@ function SitemapSettings({
           </div>
         ) : null}
         <div className="grid gap-2 sm:grid-cols-[184px_minmax(0,520px)] sm:gap-4">
-          <div className="text-sm font-medium text-muted-foreground sm:text-right">
+          <div className="text-sm font-medium text-muted-foreground sm:text-end">
             {s("sitemap.operation")}
           </div>
           <div className="grid gap-3">
@@ -1338,7 +1339,7 @@ function NavSettings({
                   }}
                   onDragEnd={() => setDraggingIndex(null)}
                   className={cn(
-                    "flex items-center gap-2 rounded-md border p-3 text-left text-sm transition-colors",
+                    "flex items-center gap-2 rounded-md border p-3 text-start text-sm transition-colors",
                     selectedIndex === index && "border-primary bg-muted",
                     draggingIndex === index && "opacity-60"
                   )}
@@ -1390,6 +1391,7 @@ function NavSettings({
                 <ShadcnField>
                   <FieldLabel>{s("nav.tableUrl")}</FieldLabel>
                   <Input
+                    dir="ltr"
                     value={selected.url}
                     placeholder={s("nav.groupUrlPlaceholder")}
                     onChange={(event) =>
@@ -1496,19 +1498,19 @@ function ChildrenTable({
       <table className="w-full min-w-[760px] text-sm">
         <thead className="bg-[var(--dashboard-panel-muted)] text-muted-foreground">
           <tr>
-            <th className="h-10 w-12 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+            <th className="h-10 w-12 px-3 text-start text-xs font-semibold tracking-wide uppercase">
               {s("nav.sort")}
             </th>
-            <th className="h-10 w-56 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+            <th className="h-10 w-56 px-3 text-start text-xs font-semibold tracking-wide uppercase">
               {s("nav.tableTitle")}
             </th>
-            <th className="h-10 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+            <th className="h-10 px-3 text-start text-xs font-semibold tracking-wide uppercase">
               {s("nav.tableUrl")}
             </th>
-            <th className="h-10 w-40 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+            <th className="h-10 w-40 px-3 text-start text-xs font-semibold tracking-wide uppercase">
               {s("nav.tableOpenInNewWindow")}
             </th>
-            <th className="h-10 w-24 px-3 text-right text-xs font-semibold tracking-wide uppercase">
+            <th className="h-10 w-24 px-3 text-end text-xs font-semibold tracking-wide uppercase">
               {s("nav.operation")}
             </th>
           </tr>
@@ -1546,6 +1548,7 @@ function ChildrenTable({
               </td>
               <td className="h-11 px-3 py-2 align-middle">
                 <Input
+                  dir="ltr"
                   value={item.url}
                   onChange={(event) =>
                     updateChild(index, { url: event.target.value })
@@ -1560,7 +1563,7 @@ function ChildrenTable({
                   }
                 />
               </td>
-              <td className="h-11 px-3 py-2 text-right align-middle">
+              <td className="h-11 px-3 py-2 text-end align-middle">
                 <Button
                   size="icon-sm"
                   variant="destructive"
@@ -1798,13 +1801,13 @@ function NotificationSettings({
         <table className="w-full min-w-[480px] text-sm">
           <thead className="bg-[var(--dashboard-panel-muted)] text-muted-foreground">
             <tr>
-              <th className="h-10 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+              <th className="h-10 px-3 text-start text-xs font-semibold tracking-wide uppercase">
                 {s("notification.typeName")}
               </th>
-              <th className="h-10 w-32 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+              <th className="h-10 w-32 px-3 text-start text-xs font-semibold tracking-wide uppercase">
                 {s("notification.siteColumn")}
               </th>
-              <th className="h-10 w-32 px-3 text-left text-xs font-semibold tracking-wide uppercase">
+              <th className="h-10 w-32 px-3 text-start text-xs font-semibold tracking-wide uppercase">
                 {s("notification.emailColumn")}
               </th>
             </tr>
@@ -1840,6 +1843,7 @@ function NotificationSettings({
       {(["host", "port", "username", "password"] as const).map((key) => (
         <Field key={key} label={s(`notification.smtp.${key}`)}>
           <Input
+            dir="ltr"
             className={key === "port" ? "max-w-44" : undefined}
             type={
               key === "password"
@@ -1886,6 +1890,7 @@ function LoginSettings({ settings, saving, s, update, onSave }: SettingsProps) {
         </Field>
         <Field label={s("login.appId")}>
           <Input
+            dir="ltr"
             value={getString(getPathValue(login, "weixinLogin.appId"))}
             onChange={(event) =>
               update("loginConfig.weixinLogin.appId", event.target.value)
@@ -1894,6 +1899,7 @@ function LoginSettings({ settings, saving, s, update, onSave }: SettingsProps) {
         </Field>
         <Field label={s("login.appSecret")}>
           <Input
+            dir="ltr"
             type="password"
             value={getString(getPathValue(login, "weixinLogin.appSecret"))}
             onChange={(event) =>
@@ -1920,6 +1926,7 @@ function LoginSettings({ settings, saving, s, update, onSave }: SettingsProps) {
         ].map(([labelKey, path]) => (
           <Field key={path} label={s(`login.${labelKey}`)}>
             <Input
+              dir="ltr"
               type={labelKey === "accessKeySecret" ? "password" : "text"}
               value={getString(getPathValue(login, `smsLogin.${path}`))}
               onChange={(event) =>
@@ -1942,6 +1949,7 @@ function LoginSettings({ settings, saving, s, update, onSave }: SettingsProps) {
           </Field>
           <Field label={s("login.clientId")}>
             <Input
+              dir="ltr"
               value={getString(getPathValue(login, `${provider}.clientId`))}
               onChange={(event) =>
                 update(`loginConfig.${provider}.clientId`, event.target.value)
@@ -1950,6 +1958,7 @@ function LoginSettings({ settings, saving, s, update, onSave }: SettingsProps) {
           </Field>
           <Field label={s("login.clientSecret")}>
             <Input
+              dir="ltr"
               type="password"
               value={getString(getPathValue(login, `${provider}.clientSecret`))}
               onChange={(event) =>
@@ -2012,23 +2021,23 @@ function OIDCProvidersEditor({ value, onChange }: { value: SettingValue; onChang
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">Identity provider {index + 1}</span>
               <Button type="button" size="sm" variant="outline" onClick={() => commit(providers.filter((_, current) => current !== index))}>
-                <Trash2Icon className="mr-1 size-4" /> Remove
+                <Trash2Icon className="me-1 size-4" /> Remove
               </Button>
             </div>
             <Field label="Enable">
               <SwitchControl checked={provider.enabled} onChange={(enabled) => updateProvider(index, { enabled })} />
             </Field>
             <Field label="Display name"><Input value={provider.name} placeholder="Company SSO" onChange={(event) => updateProvider(index, { name: event.target.value })} /></Field>
-            <Field label="Provider key"><Input value={provider.key} placeholder="company-sso" onChange={(event) => updateProvider(index, { key: event.target.value })} /></Field>
-            <Field label="Issuer URL"><Input value={provider.issuer} placeholder="https://sso.example.com/realms/community" onChange={(event) => updateProvider(index, { issuer: event.target.value })} /></Field>
-            <Field label="Client ID"><Input value={provider.clientId} onChange={(event) => updateProvider(index, { clientId: event.target.value })} /></Field>
-            <Field label="Client Secret"><Input type="password" value={provider.clientSecret} onChange={(event) => updateProvider(index, { clientSecret: event.target.value })} /></Field>
-            <Field label="Scopes (comma-separated)"><Input value={provider.scopes.join(", ")} placeholder="openid, profile, email" onChange={(event) => updateProvider(index, { scopes: event.target.value.split(",").map((scope) => scope.trim()).filter(Boolean) })} /></Field>
+            <Field label="Provider key"><Input dir="ltr" value={provider.key} placeholder="company-sso" onChange={(event) => updateProvider(index, { key: event.target.value })} /></Field>
+            <Field label="Issuer URL"><Input dir="ltr" value={provider.issuer} placeholder="https://sso.example.com/realms/community" onChange={(event) => updateProvider(index, { issuer: event.target.value })} /></Field>
+            <Field label="Client ID"><Input dir="ltr" value={provider.clientId} onChange={(event) => updateProvider(index, { clientId: event.target.value })} /></Field>
+            <Field label="Client Secret"><Input dir="ltr" type="password" value={provider.clientSecret} onChange={(event) => updateProvider(index, { clientSecret: event.target.value })} /></Field>
+            <Field label="Scopes (comma-separated)"><Input dir="ltr" value={provider.scopes.join(", ")} placeholder="openid, profile, email" onChange={(event) => updateProvider(index, { scopes: event.target.value.split(",").map((scope) => scope.trim()).filter(Boolean) })} /></Field>
             <Field label="Require verified email"><SwitchControl checked={provider.requireVerifiedEmail} onChange={(requireVerifiedEmail) => updateProvider(index, { requireVerifiedEmail })} /></Field>
           </div>
         ))}
         <Button type="button" variant="outline" onClick={() => commit([...providers, { key: "", name: "", issuer: "", clientId: "", clientSecret: "", scopes: ["openid", "profile", "email"], enabled: false, requireVerifiedEmail: true }])}>
-          <PlusIcon className="mr-2 size-4" /> Add OIDC provider
+          <PlusIcon className="me-2 size-4" /> Add OIDC provider
         </Button>
         <p className="text-xs text-muted-foreground">The issuer must be an HTTPS OpenID Connect Discovery URL. Register the callback URL shown in the release notes with your identity provider.</p>
       </div>
@@ -2093,6 +2102,7 @@ function UploadSettings({
           ].map(([labelKey, field]) => (
             <Field key={field} label={s(`upload.${labelKey}`)}>
               <Input
+                dir="ltr"
                 type={field === "accessKeySecret" ? "password" : "text"}
                 value={getString(getPathValue(config, `aliyunOss.${field}`))}
                 placeholder={s(`upload.placeholder.${labelKey}`)}
@@ -2112,6 +2122,7 @@ function UploadSettings({
           ].map((field) => (
             <Field key={field} label={s(`upload.${field}`)}>
               <Input
+                dir="ltr"
                 value={getString(getPathValue(config, `aliyunOss.${field}`))}
                 placeholder={s(`upload.placeholder.${field}`)}
                 onChange={(event) =>
@@ -2133,6 +2144,7 @@ function UploadSettings({
           ].map(([field, labelKey, placeholderKey]) => (
             <Field key={field} label={s(`upload.${labelKey}`)}>
               <Input
+                dir="ltr"
                 type={field === "secretKey" ? "password" : "text"}
                 value={getString(getPathValue(config, `tencentCos.${field}`))}
                 placeholder={s(`upload.placeholder.${placeholderKey}`)}
@@ -2155,6 +2167,7 @@ function UploadSettings({
           ].map(([field, labelKey, placeholderKey]) => (
             <Field key={field} label={s(`upload.${labelKey}`)}>
               <Input
+                dir="ltr"
                 type={field === "accessKeySecret" ? "password" : "text"}
                 value={getString(getPathValue(config, `awsS3.${field}`))}
                 placeholder={s(`upload.placeholder.${placeholderKey}`)}
@@ -2182,6 +2195,7 @@ function UploadSettings({
           ].map(([field, labelKey, placeholderKey]) => (
             <Field key={field} label={s(`upload.${labelKey}`)}>
               <Input
+                dir="ltr"
                 type={field === "accessKeySecret" ? "password" : "text"}
                 value={getString(getPathValue(config, `s3.${field}`))}
                 placeholder={s(`upload.placeholder.${placeholderKey}`)}
@@ -2311,7 +2325,7 @@ function ScriptSettings({
                   <ChevronDownIcon
                     className={cn(
                       "transition-transform",
-                      collapsed && "-rotate-90"
+                      collapsed && "-rotate-90 rtl:rotate-90"
                     )}
                   />
                 </Button>
@@ -2345,6 +2359,7 @@ function ScriptSettings({
                   <>
                     <Field label={s("script.src")}>
                       <Input
+                        dir="ltr"
                         value={item.src}
                         placeholder={s("script.placeholder.src")}
                         onChange={(event) =>
@@ -2370,6 +2385,7 @@ function ScriptSettings({
                     </Field>
                     <Field label={s("script.crossorigin")}>
                       <Input
+                        dir="ltr"
                         value={item.crossorigin}
                         placeholder={s("script.placeholder.crossorigin")}
                         onChange={(event) =>
@@ -2608,6 +2624,7 @@ function PageSettings({
                   </Field>
                   <Field label={s("page.urlOptional")}>
                     <Input
+                      dir="ltr"
                       value={item.url}
                       placeholder={s("page.placeholder.linkUrl")}
                       onChange={(event) =>
@@ -2776,8 +2793,8 @@ function SwitchControl({
     >
       <span
         className={cn(
-          "absolute top-0.5 left-0.5 size-5 rounded-full bg-background shadow transition-transform",
-          checked && "translate-x-5"
+          "absolute top-0.5 start-0.5 size-5 rounded-full bg-background shadow transition-transform",
+          checked && "translate-x-5 rtl:-translate-x-5"
         )}
       />
     </button>

@@ -62,7 +62,7 @@ export function DashboardDataToolbar({
           <span className="sr-only">{refreshLabel}</span>
         </Button>
         {canCreate ? (
-          <Button className="ml-auto" onClick={onCreate}>
+          <Button className="ms-auto" onClick={onCreate}>
             <PlusIcon />
             {createLabel}
           </Button>

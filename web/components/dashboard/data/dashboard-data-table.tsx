@@ -111,7 +111,7 @@ export function DashboardDataTable({
                 <th
                   key={column.key}
                   className={cn(
-                    "h-10 px-3 text-left text-xs font-semibold tracking-wide uppercase",
+                    "h-10 px-3 text-start text-xs font-semibold tracking-wide uppercase",
                     column.className
                   )}
                 >
@@ -119,7 +119,7 @@ export function DashboardDataTable({
                 </th>
               ))}
               {hasActions ? (
-                <th className="h-10 w-48 px-3 text-right text-xs font-semibold tracking-wide uppercase">
+                <th className="h-10 w-48 px-3 text-end text-xs font-semibold tracking-wide uppercase">
                   {labels.actions}
                 </th>
               ) : null}
@@ -165,9 +165,15 @@ export function DashboardDataTable({
                   {config.columns.map((column) => {
                     const isTreeIndentColumn =
                       config.treeIndentKey === column.key
-                    const content = column.render
+                    const cellValue = column.render
                       ? column.render(record)
                       : textValue(getDashboardDataValue(record, column.key))
+                    const content =
+                      typeof cellValue === "string" ? (
+                        <bdi>{cellValue}</bdi>
+                      ) : (
+                        cellValue
+                      )
                     const depth = Number(record[DASHBOARD_DATA_DEPTH_KEY] || 0)
                     const hasChildren = Boolean(
                       record[DASHBOARD_DATA_HAS_CHILDREN_KEY]
@@ -185,7 +191,7 @@ export function DashboardDataTable({
                         style={
                           isTreeIndentColumn
                             ? {
-                                paddingLeft: `${12 + depth * 20}px`,
+                                paddingInlineStart: `${12 + depth * 20}px`,
                               }
                             : undefined
                         }
@@ -201,7 +207,7 @@ export function DashboardDataTable({
                                 onClick={() => onToggleTreeRecord?.(record)}
                               >
                                 {collapsed ? (
-                                  <ChevronRightIcon />
+                                  <ChevronRightIcon className="rtl:rotate-180" />
                                 ) : (
                                   <ChevronDownIcon />
                                 )}
@@ -212,7 +218,7 @@ export function DashboardDataTable({
                             ) : (
                               <span className="size-6 shrink-0" />
                             )}
-                            <span className="min-w-0 truncate">{content}</span>
+                            <span className="min-w-0 truncate">{cellValue}</span>
                           </div>
                         ) : (
                           content

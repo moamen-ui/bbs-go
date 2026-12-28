@@ -29,6 +29,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { useDirection } from "@/components/ui/direction"
 import { useAppState } from "@/components/app/app-provider"
 import { signoutAction } from "@/lib/actions/auth"
 import { useI18n } from "@/lib/i18n/provider"
@@ -45,6 +46,7 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar()
   const { t } = useI18n()
+  const dir = useDirection()
   const router = useRouter()
   const { setCurrentUser } = useAppState()
   const [pending, startTransition] = React.useTransition()
@@ -84,30 +86,38 @@ export function NavUser({
                     {initials}
                   </AvatarFallback>
                 </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                <div className="grid flex-1 text-start text-sm leading-tight">
+                  <span className="truncate font-medium">
+                    {user.name}
+                  </span>
+                  <span className="truncate text-xs">
+                    {user.email}
+                  </span>
                 </div>
-                <ChevronsUpDownIcon className="ml-auto size-4" />
+                <ChevronsUpDownIcon className="ms-auto size-4" />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-              side={isMobile ? "bottom" : "right"}
+              side={isMobile ? "bottom" : dir === "rtl" ? "left" : "right"}
               align="end"
               sideOffset={4}
             >
               <DropdownMenuLabel className="p-0 font-normal">
-                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                <div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
                   <Avatar className="h-8 w-8 rounded-lg">
                     <AvatarImage src={user.avatar} alt={user.name} />
                     <AvatarFallback className="rounded-lg">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-medium">{user.name}</span>
-                    <span className="truncate text-xs">{user.email}</span>
+                  <div className="grid flex-1 text-start text-sm leading-tight">
+                    <span className="truncate font-medium">
+                      {user.name}
+                    </span>
+                    <span className="truncate text-xs">
+                      {user.email}
+                    </span>
                   </div>
                 </div>
               </DropdownMenuLabel>
@@ -134,7 +144,7 @@ export function NavUser({
                   confirmSignout()
                 }}
               >
-                <LogOutIcon />
+                <LogOutIcon className="rtl:-scale-x-100" />
                 {t("dashboard.user.logout")}
               </DropdownMenuItem>
             </DropdownMenuContent>

@@ -77,7 +77,7 @@ export function DashboardDataFieldControl({
             <button
               type="button"
               className={cn(
-                "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-muted",
+                "flex w-full items-center gap-2 rounded px-2 py-1.5 text-start text-sm hover:bg-muted",
                 (value === undefined || value === "") && "bg-muted"
               )}
               disabled={disabled}
@@ -98,7 +98,7 @@ export function DashboardDataFieldControl({
                     key={String(option.value)}
                     type="button"
                     className={cn(
-                      "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-muted",
+                      "flex w-full items-center gap-2 rounded px-2 py-1.5 text-start text-sm hover:bg-muted",
                       selected && "bg-muted"
                     )}
                     disabled={disabled}
@@ -129,6 +129,7 @@ export function DashboardDataFieldControl({
       ) : field.type === "icon" ? (
         <div className="grid gap-2">
           <Input
+            dir="ltr"
             value={value === undefined || value === null ? "" : String(value)}
             disabled={disabled}
             onChange={(event) => onChange(event.target.value)}

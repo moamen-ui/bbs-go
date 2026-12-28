@@ -204,10 +204,10 @@ export default function DashboardLayout() {
         <SidebarInset className="min-h-0 overflow-hidden bg-[var(--dashboard-surface)]">
           <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-[var(--dashboard-panel)]/95 shadow-[0_1px_0_rgba(15,23,42,0.03)] backdrop-blur transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
             <div className="flex min-w-0 items-center gap-2 px-4">
-              <SidebarTrigger className="-ml-1" />
+              <SidebarTrigger className="-ms-1" />
               <Separator
                 orientation="vertical"
-                className="mr-2 data-vertical:h-4 data-vertical:self-auto"
+                className="me-2 data-vertical:h-4 data-vertical:self-auto"
               />
               <Breadcrumb>
                 <BreadcrumbList>
@@ -240,7 +240,7 @@ export default function DashboardLayout() {
                 </BreadcrumbList>
               </Breadcrumb>
             </div>
-            <div className="ml-auto flex shrink-0 items-center gap-2 px-4">
+            <div className="ms-auto flex shrink-0 items-center gap-2 px-4">
               <Button variant="outline" size="icon-sm" asChild>
                 <a
                   href="/"

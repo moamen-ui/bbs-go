@@ -482,7 +482,7 @@ function TopicFeedItem({
               rel="noreferrer"
               className="line-clamp-2 text-base font-semibold hover:underline"
             >
-              {topic.title || t("dashboard.topicFeed.untitled")}
+              <bdi>{topic.title || t("dashboard.topicFeed.untitled")}</bdi>
             </a>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
               {userUrl ? (
@@ -492,13 +492,19 @@ function TopicFeedItem({
                   rel="noreferrer"
                   className="hover:text-foreground hover:underline"
                 >
-                  {userName}
+                  <bdi>{userName}</bdi>
                 </a>
               ) : (
-                <span>{userName}</span>
+                <span>
+                  <bdi>{userName}</bdi>
+                </span>
               )}
-              <span>{formatDateTime(topic.createTime ?? null) || "-"}</span>
-              <span>ID: {topic.id}</span>
+              <span>
+                <bdi>{formatDateTime(topic.createTime ?? null) || "-"}</bdi>
+              </span>
+              <span>
+                ID: <bdi>{topic.id}</bdi>
+              </span>
             </div>
           </div>
         </div>
@@ -529,7 +535,7 @@ function TopicFeedItem({
       </div>
 
       {body ? (
-        <p className="line-clamp-3 w-full text-sm leading-6 text-muted-foreground">
+        <p className="line-clamp-3 w-full text-sm leading-6 text-muted-foreground rtl:[unicode-bidi:plaintext]">
           {body}
         </p>
       ) : null}
@@ -582,8 +588,10 @@ function TopicFeedItem({
               return (
                 <div key={option.id ?? option.content} className="grid gap-1">
                   <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="truncate">{option.content || "-"}</span>
-                    <span className="text-muted-foreground">
+                    <span className="truncate">
+                      {option.content || "-"}
+                    </span>
+                    <span className="text-muted-foreground" dir="ltr">
                       {option.voteCount ?? 0} ({percent}%)
                     </span>
                   </div>
@@ -613,7 +621,11 @@ function TopicFeedItem({
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           {topic.category?.name ? <span>{topic.category.name}</span> : null}
           {topic.tags?.map((tag) =>
-            tag.name ? <span key={tag.id || tag.name}>#{tag.name}</span> : null
+            tag.name ? (
+              <span key={tag.id || tag.name}>
+                <bdi>#{tag.name}</bdi>
+              </span>
+            ) : null
           )}
           <span className="inline-flex items-center gap-1">
             <EyeIcon className="size-3.5" />
@@ -632,7 +644,7 @@ function TopicFeedItem({
         <div className="flex flex-wrap justify-end gap-2">
           <Button size="sm" variant="outline" asChild>
             <a href={topicUrl} target="_blank" rel="noreferrer">
-              <ExternalLinkIcon />
+              <ExternalLinkIcon className="rtl:-scale-x-100" />
               {t("dashboard.actions.view")}
             </a>
           </Button>
@@ -672,7 +684,7 @@ function TopicFeedItem({
               variant="outline"
               onClick={() => onAction("undelete")}
             >
-              <Undo2Icon />
+              <Undo2Icon className="rtl:-scale-x-100" />
               {t("dashboard.actions.undelete")}
             </Button>
           ) : null}
