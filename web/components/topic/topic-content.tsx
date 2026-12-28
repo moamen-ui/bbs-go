@@ -12,7 +12,7 @@ export function TopicContent({ topic }: { topic: Topic }) {
   const previewSrcList = (topic.imageList || []).map((image) => image.url || image.preview || "")
 
   return (
-    <div className="mx-4 mb-4 break-all pt-0 text-[15px] text-foreground">
+    <div className="mx-4 mb-4 break-all rtl:break-normal rtl:wrap-anywhere pt-0 text-[15px] text-foreground">
       {content ? (
         <HtmlImagePreview
           html={content}

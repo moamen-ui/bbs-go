@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { ApiError, apiFetch } from "@/lib/api/client"
 import { createT, type Locale } from "@/lib/i18n"
+import { localeDirection } from "@/lib/i18n/direction"
 import { useDocumentTitle } from "@/lib/use-document-title"
 
 type Step = "welcome" | "database" | "site" | "admin" | "install" | "complete"
@@ -84,9 +85,12 @@ export function InstallWizard({
   React.useEffect(() => {
     const root = document.documentElement
     const previousLang = root.lang
+    const previousDir = root.dir
     root.lang = language
+    root.dir = localeDirection(language)
     return () => {
       root.lang = previousLang
+      root.dir = previousDir
     }
   }, [language])
 
@@ -425,14 +429,14 @@ export function InstallWizard({
                     <button
                       key={value}
                       type="button"
-                      className={`flex w-full cursor-pointer items-center space-x-4 rounded-lg border p-3 text-left transition-colors hover:bg-gray-100/50 ${
+                      className={`flex w-full cursor-pointer items-center space-x-4 rounded-lg border p-3 text-start transition-colors hover:bg-gray-100/50 ${
                         language === value
                           ? "border-primary/50 bg-primary/10"
                           : "border-border bg-white"
                       }`}
                       onClick={() => setLanguage(value)}
                     >
-                      <span className="mr-2 flex h-4 w-4 items-center justify-center rounded-full border border-primary">
+                      <span className="me-2 flex h-4 w-4 items-center justify-center rounded-full border border-primary">
                         {language === value ? (
                           <span className="h-2 w-2 rounded-full bg-primary" />
                         ) : null}
@@ -600,9 +604,9 @@ export function InstallWizard({
                       onClick={() => void testDbConnection()}
                     >
                       {testingConnection ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
                       ) : (
-                        <Database className="mr-2 h-4 w-4" />
+                        <Database className="me-2 h-4 w-4" />
                       )}
                       {testingConnection
                         ? t("pages.install.database.testing")
@@ -757,7 +761,7 @@ export function InstallWizard({
                     variant="outline"
                     onClick={() => setAvatar(randomAvatar())}
                   >
-                    <Shuffle className="mr-1 h-4 w-4" />
+                    <Shuffle className="me-1 h-4 w-4" />
                     {t("pages.install.admin.randomAvatar")}
                   </Button>
                 </div>
@@ -810,7 +814,7 @@ export function InstallWizard({
                     disabled={!isAdminFormValid}
                     onClick={() => void confirmInstall()}
                   >
-                    <Download className="mr-2 h-4 w-4" />
+                    <Download className="me-2 h-4 w-4" />
                     {t("pages.install.buttons.install")}
                   </Button>
                 }
@@ -899,13 +903,13 @@ export function InstallWizard({
               <div className="flex justify-center space-x-4">
                 <Button asChild variant="outline" size="lg">
                   <a href="/">
-                    <Globe className="mr-2 h-4 w-4" />
+                    <Globe className="me-2 h-4 w-4" />
                     {t("pages.install.complete.enterSite")}
                   </a>
                 </Button>
                 <Button asChild size="lg">
                   <a href="/dashboard">
-                    <Settings className="mr-2 h-4 w-4" />
+                    <Settings className="me-2 h-4 w-4" />
                     {t("pages.install.complete.enterAdmin")}
                   </a>
                 </Button>
@@ -974,7 +978,7 @@ function SectionTitle({
 function RequirementItem({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-center">
-      <div className="mr-3 h-2 w-2 rounded-full bg-blue-500" />
+      <div className="me-3 h-2 w-2 rounded-full bg-blue-500" />
       {children}
     </li>
   )
@@ -1095,7 +1099,7 @@ function BackButton({
 }) {
   return (
     <Button type="button" variant="outline" size={size} onClick={onClick}>
-      <ChevronLeft className="mr-2 h-4 w-4" />
+      <ChevronLeft className="me-2 h-4 w-4 rtl:rotate-180" />
       {label}
     </Button>
   )
@@ -1115,7 +1119,7 @@ function NextButton({
   return (
     <Button type="button" size={size} disabled={disabled} onClick={onClick}>
       {label}
-      <ChevronRight className="ml-2 h-4 w-4" />
+      <ChevronRight className="ms-2 h-4 w-4 rtl:rotate-180" />
     </Button>
   )
 }

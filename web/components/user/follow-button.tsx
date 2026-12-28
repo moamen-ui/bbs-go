@@ -48,7 +48,7 @@ export function FollowButton({
       ) : (
         <UserPlus className="size-3" aria-hidden="true" />
       )}
-      <span className="ml-1">
+      <span className="ms-1">
         {followed
           ? t("component.followBtn.followed")
           : t("component.followBtn.follow")}

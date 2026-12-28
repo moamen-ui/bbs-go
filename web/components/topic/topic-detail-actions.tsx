@@ -36,7 +36,7 @@ export function TopicDetailActions({
     <div className="mb-4 flex items-center justify-between border-t border-border px-4 py-2.5">
       <div className="flex flex-1 cursor-not-allowed items-center justify-center text-sm text-muted-foreground">
         <Eye className="size-[18px] stroke-2 text-muted-foreground" />
-        <div className="ml-[5px] text-foreground">
+        <div className="ms-[5px] text-foreground">
           <span>{labels.view}</span>
           <span>{countLabel(topic.viewCount)}</span>
         </div>
@@ -55,7 +55,7 @@ export function TopicDetailActions({
           )}
           fill={liked ? "currentColor" : "none"}
         />
-        <div className="ml-[5px] text-foreground">
+        <div className="ms-[5px] text-foreground">
           <span>{labels.like}</span>
           <span>{countLabel(likeCount)}</span>
         </div>
@@ -66,7 +66,7 @@ export function TopicDetailActions({
         onClick={scrollToComment}
       >
         <MessageCircle className="size-[18px] stroke-2 text-muted-foreground transition-all duration-200 group-hover:text-primary" />
-        <div className="ml-[5px] text-foreground">
+        <div className="ms-[5px] text-foreground">
           <span>{labels.comment}</span>
           <span>{countLabel(commentCount)}</span>
         </div>
@@ -85,7 +85,7 @@ export function TopicDetailActions({
           )}
           fill={favorited ? "currentColor" : "none"}
         />
-        <div className="ml-[5px] text-foreground">
+        <div className="ms-[5px] text-foreground">
           <span>{labels.favorite}</span>
         </div>
       </button>

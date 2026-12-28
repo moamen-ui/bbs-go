@@ -3,6 +3,7 @@ import { LogIn, MessageCircle, ThumbsUp } from "lucide-react"
 
 import { EmptyState } from "@/components/common/empty-state"
 import { UserAvatar } from "@/components/common/avatar"
+import { useDirection } from "@/components/ui/direction"
 import type { Comment } from "@/lib/api/types"
 import { prettyDate } from "@/lib/format"
 import type { TFunction } from "@/lib/i18n"
@@ -16,6 +17,7 @@ function CommentItem({
   acceptedCommentId?: number
   t: TFunction
 }) {
+  const dir = useDirection()
   const isAccepted = acceptedCommentId === comment.id
 
   return (
@@ -29,7 +31,7 @@ function CommentItem({
       <div>
         <UserAvatar user={comment.user} size={30} />
       </div>
-      <div className="ml-2.5 min-w-0 flex-1">
+      <div className="ms-2.5 min-w-0 flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link
@@ -49,25 +51,26 @@ function CommentItem({
           <div className="flex flex-wrap items-center gap-x-2.5">
             {comment.createTime ? (
               <time className="text-xs text-muted-foreground">
-                {prettyDate(comment.createTime, t)}
+                <bdi>{prettyDate(comment.createTime, t)}</bdi>
               </time>
             ) : null}
             {comment.ipLocation ? (
               <span className="text-xs text-muted-foreground">
                 {t("component.comment.list.ipLocation")}
-                {comment.ipLocation}
+                <bdi>{comment.ipLocation}</bdi>
               </span>
             ) : null}
           </div>
         </div>
         {comment.content ? (
           comment.contentType === "text" ? (
-            <div className="mt-2.5 mb-0 whitespace-pre-wrap text-foreground">
+            <div className="mt-2.5 mb-0 whitespace-pre-wrap text-foreground rtl:[unicode-bidi:plaintext]">
               {comment.content}
             </div>
           ) : (
             <div
               className="bbs-content mt-2.5 mb-0 whitespace-pre-wrap text-foreground"
+              dir={dir === "rtl" ? "auto" : undefined}
               dangerouslySetInnerHTML={{ __html: comment.content }}
             />
           )
@@ -160,7 +163,7 @@ export function CommentList({
           className="my-3 flex cursor-pointer items-center gap-2 rounded-lg border border-primary/40 bg-primary/[0.1] px-3 py-3 transition-colors hover:bg-primary/[0.15]"
         >
           <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <LogIn className="h-3.5 w-3.5" />
+            <LogIn className="h-3.5 w-3.5 rtl:-scale-x-100" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-foreground">

@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useDirection } from "@/components/ui/direction"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import type { Category } from "@/lib/api/types"
 import { useI18n } from "@/lib/i18n/provider"
@@ -65,6 +66,7 @@ export function TopicSubCategoryNav({
   currentCategoryId: number
 }) {
   const { t } = useI18n()
+  const dir = useDirection()
   const [open, setOpen] = React.useState(false)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const listRef = React.useRef<HTMLDivElement>(null)
@@ -120,13 +122,13 @@ export function TopicSubCategoryNav({
 
       if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
         event.preventDefault()
-        currentViewport.scrollLeft += event.deltaY
+        currentViewport.scrollLeft += dir === "rtl" ? -event.deltaY : event.deltaY
       }
     }
 
     viewport.addEventListener("wheel", onWheel, { passive: false })
     return () => viewport.removeEventListener("wheel", onWheel)
-  }, [getScrollViewport])
+  }, [getScrollViewport, dir])
 
   React.useEffect(() => {
     if (!open) {
@@ -167,7 +169,7 @@ export function TopicSubCategoryNav({
           <ScrollArea className="topic-sub-node-scroll min-w-0 whitespace-nowrap [&_[data-slot=scroll-area-viewport]]:overflow-y-hidden">
             <div
               ref={listRef}
-              className="flex w-max flex-nowrap items-center gap-1 pr-1 pb-2"
+              className="flex w-max flex-nowrap items-center gap-1 pe-1 pb-2"
             >
               <SubCategoryLink id={rootCategoryId} selectedCategoryId={selectedCategoryId}>
                 {t("pages.topics.allCategories")}

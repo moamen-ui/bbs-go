@@ -31,6 +31,7 @@ export function SearchTopicList({ results }: { results: Topic[] }) {
                 className="transition-colors group-hover:text-primary"
               >
                 <span
+                  dir="auto"
                   className="[&_em]:rounded-sm [&_em]:bg-yellow-200/80 [&_em]:px-0.5 [&_em]:not-italic dark:[&_em]:bg-yellow-500/30"
                   dangerouslySetInnerHTML={{ __html: item.title || "" }}
                 />
@@ -40,7 +41,7 @@ export function SearchTopicList({ results }: { results: Topic[] }) {
               href={`/topic/${item.id}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 block text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground"
+              className="mt-2 block text-sm leading-6 text-muted-foreground rtl:[unicode-bidi:plaintext] transition-colors hover:text-foreground"
             >
               <span
                 className="[display:-webkit-box] overflow-hidden [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [&_em]:rounded-sm [&_em]:bg-yellow-200/70 [&_em]:px-0.5 [&_em]:not-italic dark:[&_em]:bg-yellow-500/25"
@@ -62,7 +63,7 @@ export function SearchTopicList({ results }: { results: Topic[] }) {
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-foreground"
                 >
-                  {item.user.nickname || item.user.username || item.user.id}
+                  <bdi>{item.user.nickname || item.user.username || item.user.id}</bdi>
                 </Link>
               ) : null}
               <span>{formatDate(item.createTime)}</span>
@@ -73,7 +74,7 @@ export function SearchTopicList({ results }: { results: Topic[] }) {
                   rel="noopener noreferrer"
                   className="rounded-full border border-border/80 bg-background px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  {item.category.name}
+                  <bdi>{item.category.name}</bdi>
                 </Link>
               ) : null}
             </div>

@@ -19,13 +19,13 @@ export function UserInfo({ user, t }: { user: UserInfoSummary; t: TFunction }) {
     <section className="mb-2.5 rounded-lg bg-background">
       <div className="px-2.5 py-2.5 text-center">
         <UserAvatar user={user} size={80} className="mx-auto" />
-        <h2 className="mx-auto my-2.5 truncate text-[15px] font-bold">
+        <h2 className="mx-auto my-2.5 truncate text-center text-[15px] font-bold">
           <Link href={`/user/${user.id}`} className="hover:underline">
             {displayName(user)}
           </Link>
         </h2>
         {user.description ? (
-          <p className="mt-1 line-clamp-2 text-center text-[13px] break-all text-muted-foreground">
+          <p className="mt-1 line-clamp-2 text-center text-[13px] break-all rtl:break-normal rtl:wrap-anywhere text-muted-foreground rtl:[unicode-bidi:plaintext]">
             {user.description}
           </p>
         ) : null}

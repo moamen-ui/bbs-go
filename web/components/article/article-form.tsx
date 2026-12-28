@@ -78,7 +78,7 @@ function CoverUpload({
         <div key={`${image.url || image.preview || index}`} className="group relative h-[120px] w-[120px] overflow-hidden rounded-sm border">          <img src={image.url || image.preview} alt="" className="h-full w-full object-cover" />
           <button
             type="button"
-            className="absolute bottom-0 left-0 hidden h-5 w-full items-center justify-center bg-black/30 text-white group-hover:flex"
+            className="absolute bottom-0 start-0 hidden h-5 w-full items-center justify-center bg-black/30 text-white group-hover:flex"
             onClick={() => onChange(value.filter((_, itemIndex) => itemIndex !== index))}
           >
             <Trash2 className="h-3.5 w-3.5" />

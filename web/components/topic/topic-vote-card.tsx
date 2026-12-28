@@ -142,7 +142,7 @@ function TopicVoteCardContent({ vote, className }: { vote: TopicVote; className?
     return (
       <section className={cn("rounded-lg bg-[#f6f9ff] p-5 text-[#16181f] dark:bg-card dark:text-card-foreground", className)}>
         <h2 className="mb-4 flex items-center text-base leading-none font-medium">
-          <span>{currentVote.title}</span>
+          <span><bdi>{currentVote.title}</bdi></span>
         </h2>
         <div className="relative flex min-h-24 overflow-hidden rounded bg-background">
           {[left, right].filter(Boolean).map((option, index) => {
@@ -164,10 +164,10 @@ function TopicVoteCardContent({ vote, className }: { vote: TopicVote; className?
                 title={option.content}
                 onClick={() => toggleOption(option.id)}
               >
-                <span className="line-clamp-2 break-all">{option.content}</span>
+                <span className="line-clamp-2 break-all rtl:break-normal rtl:wrap-anywhere"><bdi>{option.content}</bdi></span>
                 <span className="mt-2 text-xs">
                   {option.voted && index !== 0 ? `${t("pages.topic.detail.vote.votedShort")}  ` : ""}
-                  {option.voteCount || 0} ({displayPercent}%)
+                  <bdi dir="ltr">{option.voteCount || 0} ({displayPercent}%)</bdi>
                   {option.voted && index === 0 ? `  ${t("pages.topic.detail.vote.votedShort")}` : ""}
                 </span>
               </button>
@@ -182,10 +182,10 @@ function TopicVoteCardContent({ vote, className }: { vote: TopicVote; className?
   return (
     <section className={cn("rounded-lg bg-[#f6f9ff] px-5 py-6 text-[#16181f] dark:bg-card dark:text-card-foreground", className)}>
       <div className="mb-5 flex flex-wrap items-center gap-1 text-base leading-none font-medium">
-        <span className="rounded-sm bg-gradient-to-r from-[#ff603d] to-[#ff881a] px-1.5 py-0.5 text-xs text-white">
+        <span className="rounded-sm bg-gradient-to-r rtl:bg-gradient-to-l from-[#ff603d] to-[#ff881a] px-1.5 py-0.5 text-xs text-white">
           {t("pages.topic.detail.vote.tag")}
         </span>
-        <h2>{currentVote.title}</h2>
+        <h2><bdi>{currentVote.title}</bdi></h2>
         <span>{t("pages.topic.detail.vote.titleMeta", { optionCount: options.length, voteNum: maxNum })}</span>
       </div>
       <ul className="space-y-3">
@@ -196,7 +196,7 @@ function TopicVoteCardContent({ vote, className }: { vote: TopicVote; className?
               disabled={!canVote}
               title={option.content}
               className={cn(
-                "relative min-h-9 w-full max-w-[470px] overflow-hidden rounded border border-white bg-white px-1.5 py-1.5 text-left text-sm text-[#737782] disabled:cursor-default dark:border-border dark:bg-background dark:text-muted-foreground",
+                "relative min-h-9 w-full max-w-[470px] overflow-hidden rounded border border-white bg-white px-1.5 py-1.5 text-start text-sm text-[#737782] disabled:cursor-default dark:border-border dark:bg-background dark:text-muted-foreground",
                 canVote && "cursor-pointer hover:text-[#ff7827] dark:hover:text-orange-300",
                 canVote && isChecked(checkedIds, option.id) && "border-[#ff7827] text-[#ff7827]",
                 canVote && isChecked(checkedIds, option.id) && "dark:border-orange-400 dark:text-orange-300",
@@ -207,14 +207,14 @@ function TopicVoteCardContent({ vote, className }: { vote: TopicVote; className?
             >
               <span
                 className={cn(
-                  "absolute inset-y-[-1px] left-[-1px] bg-[#e5eeff] dark:bg-primary/20",
+                  "absolute inset-y-[-1px] start-[-1px] bg-[#e5eeff] dark:bg-primary/20",
                   option.voted && "bg-[#ffe9dd] dark:bg-orange-500/20"
                 )}
                 style={{ width: `${getPercent(currentVote, option.voteCount)}%` }}
               />
-              <span className="relative z-10 break-all">{option.content}</span>
+              <span className="relative z-10 break-all rtl:break-normal rtl:wrap-anywhere"><bdi>{option.content}</bdi></span>
               {!canVote ? (
-                <span className="relative z-10 float-right ml-3 text-[#737782] dark:text-muted-foreground">{option.voteCount || 0}</span>
+                <span className="relative z-10 float-end ms-3 text-[#737782] dark:text-muted-foreground">{option.voteCount || 0}</span>
               ) : null}
             </button>
           </li>
@@ -230,7 +230,7 @@ function TopicVoteCardContent({ vote, className }: { vote: TopicVote; className?
         </button>
       ) : null}
       <VoteStatus vote={currentVote} t={t} />
-      <Button className="mt-6 h-10 w-[188px] bg-gradient-to-r from-[#ff420e] to-[#ff7827] text-white" disabled={disabledSubmit} onClick={() => submitVote()}>
+      <Button className="mt-6 h-10 w-[188px] bg-gradient-to-r rtl:bg-gradient-to-l from-[#ff420e] to-[#ff7827] text-white" disabled={disabledSubmit} onClick={() => submitVote()}>
         {currentVote.voted
           ? t("pages.topic.detail.vote.voted")
           : currentVote.expired
@@ -246,10 +246,10 @@ function VoteStatus({ vote, t }: { vote: TopicVote; t: ReturnType<typeof useI18n
     <div className="mt-3 text-sm leading-none text-[#737782] dark:text-muted-foreground">
       {t("pages.topic.detail.vote.participants", { count: vote.voteCount || 0 })}
       {vote.expired ? (
-        <span className="ml-3">{t("pages.topic.detail.vote.expired")}</span>
+        <span className="ms-3">{t("pages.topic.detail.vote.expired")}</span>
       ) : vote.expiredAt ? (
-        <span className="ml-3">
-          {t("pages.topic.detail.vote.expiredAt")}: {formatDate(vote.expiredAt)}
+        <span className="ms-3">
+          {t("pages.topic.detail.vote.expiredAt")}: <bdi>{formatDate(vote.expiredAt)}</bdi>
         </span>
       ) : null}
     </div>

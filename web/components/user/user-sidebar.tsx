@@ -70,7 +70,7 @@ export function UserBadgesWidget({
       actions={
         <Link href={badgesLink} className="inline-flex items-center gap-1">
           {t("component.userBadges.viewAll")}
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4 rtl:rotate-180" />
         </Link>
       }
     >
@@ -123,7 +123,7 @@ export function MyProfileCard({
         canEdit ? (
           <Link href="/user/profile" className="inline-flex items-center gap-1">
             {t("component.myProfile.editProfile")}
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </Link>
         ) : null
       }
@@ -131,18 +131,18 @@ export function MyProfileCard({
       <div className="stable">
         <div className="str">
           <div className="slabel">{t("component.myProfile.nickname")}</div>
-          <div className="svalue">{user.nickname}</div>
+          <div className="svalue"><bdi>{user.nickname}</bdi></div>
         </div>
         <div className="str">
           <div className="slabel">{t("component.myProfile.description")}</div>
-          <div className="svalue">{user.description}</div>
+          <div className="svalue rtl:[unicode-bidi:plaintext]">{user.description}</div>
         </div>
         {user.homePage ? (
           <div className="str">
             <div className="slabel">{t("component.myProfile.homePage")}</div>
             <div className="svalue">
               <a href={user.homePage} target="_blank" rel="nofollow noreferrer">
-                {user.homePage}
+                <bdi>{user.homePage}</bdi>
               </a>
             </div>
           </div>
@@ -177,7 +177,7 @@ export function FollowWidget({
       actions={
         <Link href={moreHref} className="inline-flex items-center gap-1">
           {t("component.fansWidget.more")}
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4 rtl:rotate-180" />
         </Link>
       }
     >

@@ -84,7 +84,7 @@ function TasksUserCardContent({
         href={buildSigninHref(
           pathname?.startsWith("/user/signin") ? "/" : fullPath
         )}
-        className="relative flex w-full flex-col gap-3 overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-4 text-left shadow-sm dark:border-slate-800/80 dark:bg-slate-900"
+        className="relative flex w-full flex-col gap-3 overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-4 text-start shadow-sm dark:border-slate-800/80 dark:bg-slate-900"
       >
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-50/80 via-white/70 to-emerald-50/80 dark:from-indigo-900/30 dark:via-slate-900/60 dark:to-emerald-900/20" />
         <div className="relative flex items-center gap-3">
@@ -102,7 +102,7 @@ function TasksUserCardContent({
         </div>
         <span className="relative inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3 py-2 text-[11px] font-semibold text-white shadow-sm transition hover:bg-indigo-500">
           {t("user.tasks.userCard.signInAction")}
-          <ArrowRight className="h-3.5 w-3.5" />
+          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
         </span>
       </Link>
     )
@@ -150,7 +150,7 @@ function TasksUserCardContent({
                   )}
                 </span>
               ))}
-              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500 rtl:rotate-180" />
             </Link>
           ) : null}
         </div>
@@ -163,12 +163,12 @@ function TasksUserCardContent({
             <span className="font-semibold text-slate-700 dark:text-slate-200">
               {effectiveUser.expProgress.isMaxLevel
                 ? t("user.tasks.userCard.expProgressMaxLevel")
-                : `${effectiveUser.expProgress.expInCurrentLevel || 0} / ${effectiveUser.expProgress.expNeedForNextLevel || 0}`}
+                : <bdi dir="ltr">{`${effectiveUser.expProgress.expInCurrentLevel || 0} / ${effectiveUser.expProgress.expNeedForNextLevel || 0}`}</bdi>}
             </span>
           </div>
           <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200/70 dark:bg-slate-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-indigo-500/80 to-emerald-400"
+              className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-indigo-500/80 to-emerald-400 rtl:bg-gradient-to-l"
               style={{
                 width: `${effectiveUser.expProgress.expProgressPercent || 0}%`,
               }}
@@ -305,7 +305,7 @@ export function CheckInCard({
                 {t("component.checkIn.checkInNow")}
               </button>
             ) : (
-              <div className="flex w-full items-center gap-3 rounded-lg border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 to-teal-50/80 px-4 py-3 text-sm dark:border-emerald-800/50 dark:from-emerald-950/40 dark:to-teal-950/30">
+              <div className="flex w-full items-center gap-3 rounded-lg border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 to-teal-50/80 px-4 py-3 text-sm dark:border-emerald-800/50 dark:from-emerald-950/40 dark:to-teal-950/30 rtl:bg-gradient-to-l">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/50">
                   <CircleCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
@@ -341,7 +341,7 @@ export function CheckInCard({
                     </Link>
                     {item.updateTime ? (
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        @{prettyDate(item.updateTime, t)}
+                        @<bdi>{prettyDate(item.updateTime, t)}</bdi>
                       </p>
                     ) : null}
                   </div>

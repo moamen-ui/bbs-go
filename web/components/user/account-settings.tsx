@@ -160,9 +160,9 @@ export function AccountSettings({
           title={t("user.profile.account.email")}
           value={
             <>
-              <span>{user.email}</span>
+              <span dir="ltr">{user.email}</span>
               {user.emailVerified ? (
-                <span className="ml-1 text-[80%]">
+                <span className="ms-1 text-[80%]">
                   ({t("user.profile.account.verified")})
                 </span>
               ) : null}
@@ -310,7 +310,10 @@ function BindItem({
   unbindText: string
 }) {
   return (
-    <SettingsItem title={title} value={value}>
+    <SettingsItem
+      title={title}
+      value={typeof value === "string" ? <bdi>{value}</bdi> : value}
+    >
       {bound ? (
         <button type="button" onClick={onUnbind}>
           {unbindText}
@@ -632,7 +635,7 @@ function ProviderIcon({
   if (provider === "github") {
     return (
       <svg
-        className="mr-2 h-5 w-5"
+        className="me-2 h-5 w-5"
         viewBox="0 0 24 24"
         fill="currentColor"
         aria-hidden="true"
@@ -647,7 +650,7 @@ function ProviderIcon({
   }
   return (
     <svg
-      className="mr-2 h-5 w-5"
+      className="me-2 h-5 w-5"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"

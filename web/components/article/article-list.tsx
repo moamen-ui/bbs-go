@@ -65,11 +65,11 @@ function ArticleListItem({ article, t }: { article: Article; t: TFunction }) {
             target="_blank"
             className="mt-3 block text-[19px] leading-7 font-semibold text-balance text-foreground transition-colors group-hover:text-primary"
           >
-            {article.title}
+            <bdi>{article.title}</bdi>
           </Link>
 
           {article.summary ? (
-            <p className="mt-2 line-clamp-2 text-[15px] leading-7 break-words text-muted-foreground">
+            <p className="mt-2 line-clamp-2 text-[15px] leading-7 break-words text-muted-foreground rtl:[unicode-bidi:plaintext]">
               {article.summary}
             </p>
           ) : null}

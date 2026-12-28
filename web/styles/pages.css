@@ -99,4 +99,9 @@
       background-position: 0% 0%;
     }
   }
+
+  [dir="rtl"] .links :is(.link-title, .link-summary) {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
 }

@@ -61,7 +61,7 @@
   }
 
   .publish-form .form-footer {
-    text-align: right;
+    text-align: end;
   }
 
   .publish-form .field {
@@ -144,7 +144,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    margin-left: 0.25rem;
+    margin-inline-start: 0.25rem;
     padding: 0.625rem 0.75rem;
     border-radius: 0.75rem;
     background: color-mix(in srgb, var(--muted) 45%, transparent);
@@ -193,7 +193,7 @@
   }
 
   .topics-wrapper .topics-nav {
-    margin-right: 10px;
+    margin-inline-end: 10px;
     position: sticky;
     top: calc(52px + 1rem);
     align-self: flex-start;
@@ -289,7 +289,7 @@
   .node-logo {
     position: relative;
     z-index: 2;
-    margin-right: 8px;
+    margin-inline-end: 8px;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
@@ -352,7 +352,7 @@
   .action-list .act-num {
     position: absolute;
     top: -4px;
-    right: -4px;
+    inset-inline-end: -4px;
     z-index: 1;
     min-width: 18px;
     height: 18px;
@@ -374,7 +374,7 @@
       display: block;
       position: static;
       width: 100%;
-      margin-right: 0;
+      margin-inline-end: 0;
       align-self: stretch;
     }
 
@@ -458,7 +458,7 @@
     .dock-nav .node-logo {
       width: 18px;
       height: 18px;
-      margin-right: 0;
+      margin-inline-end: 0;
       border-radius: 4px;
     }
 
@@ -530,7 +530,7 @@
     .topics-mobile-category-item .node-logo {
       width: 20px;
       height: 20px;
-      margin-right: 0;
+      margin-inline-end: 0;
       border-radius: 5px;
     }
 

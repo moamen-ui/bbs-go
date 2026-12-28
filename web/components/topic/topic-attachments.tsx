@@ -32,7 +32,7 @@ export function TopicAttachments({ attachments, t }: { attachments?: Attachment[
             <div className="min-w-0 flex-1">
               <div className="truncate font-medium text-foreground">{attachment.fileName || attachment.id}</div>
               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-muted-foreground">
-                {formatFileSize(attachment.fileSize) ? <span>{formatFileSize(attachment.fileSize)}</span> : <span>0 B</span>}
+                {formatFileSize(attachment.fileSize) ? <span dir="ltr">{formatFileSize(attachment.fileSize)}</span> : <span dir="ltr">0 B</span>}
                 {typeof attachment.downloadCount === "number" ? (
                   <span>{t("pages.topic.detail.attachmentDownloadCount", { count: attachment.downloadCount })}</span>
                 ) : null}
@@ -60,7 +60,7 @@ export function TopicAttachments({ attachments, t }: { attachments?: Attachment[
               rel="noopener noreferrer"
               className="inline-flex h-8 w-full shrink-0 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium hover:bg-muted sm:w-auto"
             >
-              {attachment.downloaded ? <CheckCircle2 className="mr-1 size-3" aria-hidden="true" /> : null}
+              {attachment.downloaded ? <CheckCircle2 className="me-1 size-3" aria-hidden="true" /> : null}
               {t("pages.topic.detail.download")}
             </a>
           </li>

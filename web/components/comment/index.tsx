@@ -62,7 +62,7 @@ function commentContent(comment: Comment, size: "normal" | "small" = "normal") {
   )
 
   if (comment.contentType === "text") {
-    return <div className={className}>{comment.content}</div>
+    return <div className={cn(className, "rtl:[unicode-bidi:plaintext]")}>{comment.content}</div>
   }
 
   return <HtmlImagePreview html={comment.content} className={className} />
@@ -385,7 +385,7 @@ function CommentSubList({
             <div>
               <UserAvatar user={comment.user} size={24} />
             </div>
-            <div className="ml-1.5 min-w-0 flex-1">
+            <div className="ms-1.5 min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
                   <Link
@@ -407,16 +407,18 @@ function CommentSubList({
                         href={`/user/${comment.quote.user.id}`}
                         className="text-sm text-foreground hover:text-primary"
                       >
-                        {comment.quote.user.nickname ||
-                          comment.quote.user.username ||
-                          comment.quote.user.id}
+                        <bdi>
+                          {comment.quote.user.nickname ||
+                            comment.quote.user.username ||
+                            comment.quote.user.id}
+                        </bdi>
                       </Link>
                     </>
                   ) : null}
                 </div>
                 {comment.createTime ? (
                   <time className="text-xs text-muted-foreground">
-                    {prettyDate(comment.createTime, t)}
+                    <bdi>{prettyDate(comment.createTime, t)}</bdi>
                   </time>
                 ) : null}
               </div>
@@ -427,7 +429,7 @@ function CommentSubList({
                   <div className="relative my-1.5 box-border rounded border border-border bg-muted px-3 py-1 text-muted-foreground">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-2 right-0.5 text-3xl leading-none font-bold text-muted-foreground"
+                      className="pointer-events-none absolute -top-2 end-0.5 text-3xl leading-none font-bold text-muted-foreground"
                     >
                       ”
                     </span>
@@ -514,7 +516,7 @@ function CommentSubList({
           </div>
         ))}
         {replies.hasMore === true ? (
-          <div className="my-2.5 ml-[30px]">
+          <div className="my-2.5 ms-[30px]">
             <button
               type="button"
               className="flex items-center text-[13px] text-foreground hover:text-primary"
@@ -707,7 +709,7 @@ function CommentItem({
         <div>
           <UserAvatar user={comment.user} size={30} />
         </div>
-        <div className="ml-2.5 min-w-0 flex-1">
+        <div className="ms-2.5 min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <Link
@@ -727,13 +729,13 @@ function CommentItem({
             <div className="flex flex-wrap items-center gap-x-2.5">
               {comment.createTime ? (
                 <time className="text-[13px] text-muted-foreground">
-                  {prettyDate(comment.createTime, t)}
+                  <bdi>{prettyDate(comment.createTime, t)}</bdi>
                 </time>
               ) : null}
               {comment.ipLocation ? (
                 <span className="text-[13px] text-muted-foreground">
                   {t("component.comment.list.ipLocation")}
-                  {comment.ipLocation}
+                  <bdi>{comment.ipLocation}</bdi>
                 </span>
               ) : null}
             </div>
@@ -1005,7 +1007,7 @@ export function CommentSection({
           className="my-3 flex cursor-pointer items-center gap-2 rounded-lg border border-primary/40 bg-primary/[0.1] px-3 py-3 transition-colors hover:bg-primary/[0.15]"
         >
           <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <LogIn className="h-3.5 w-3.5" />
+            <LogIn className="h-3.5 w-3.5 rtl:-scale-x-100" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-foreground">

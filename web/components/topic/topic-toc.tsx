@@ -15,12 +15,12 @@ export type TocItem = {
 
 function indentClass(level?: number) {
   if (level === 3) {
-    return "pl-5"
+    return "ps-5"
   }
   if (level && level >= 4) {
-    return "pl-8"
+    return "ps-8"
   }
-  return "pl-3"
+  return "ps-3"
 }
 
 function getHashId() {
@@ -130,7 +130,7 @@ export function TopicToc({
               key={item.id}
               type="button"
               className={cn(
-                "block w-full truncate border-l-2 py-1.5 pr-2 text-left text-sm transition-colors hover:border-primary hover:text-primary",
+                "block w-full truncate border-s-2 py-1.5 pe-2 text-start text-sm transition-colors hover:border-primary hover:text-primary rtl:text-right",
                 activeId === item.id
                   ? "border-primary font-medium text-primary"
                   : "border-transparent text-muted-foreground",

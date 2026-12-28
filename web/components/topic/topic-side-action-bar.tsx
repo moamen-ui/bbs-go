@@ -18,7 +18,7 @@ export function TopicSideActionBar() {
   } = useTopicActions()
 
   return (
-    <div className="fixed top-75 -ml-14.5 max-[1300px]:hidden">
+    <div className="fixed top-75 -ms-14.5 max-[1300px]:hidden">
       <div className="action-list flex flex-col">
         <button
           type="button"

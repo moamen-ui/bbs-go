@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router"
 
 import { EmptyState } from "@/components/common/empty-state"
+import { useDirection } from "@/components/ui/direction"
 import { apiFetch } from "@/lib/api/client"
 import { useI18n } from "@/lib/i18n/provider"
 import { localizedTitle, pageMeta, rootDataFromMatches } from "@/lib/seo"
@@ -38,6 +39,7 @@ export function meta({
 export default function AboutRoute() {
   const data = useLoaderData<typeof loader>()
   const { t } = useI18n()
+  const dir = useDirection()
   useDocumentTitle(t("pages.about.title"), { appendSiteTitle: false })
   const html = data.content || ""
 
@@ -48,6 +50,7 @@ export default function AboutRoute() {
           {html ? (
             <div
               className="bbs-content"
+              dir={dir === "rtl" ? "auto" : undefined}
               dangerouslySetInnerHTML={{ __html: html }}
             />
           ) : (

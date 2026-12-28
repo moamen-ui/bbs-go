@@ -128,9 +128,9 @@ export function TopicListItem({
                     }`}
                   >
                     {topic.qaStatus === "solved" ? (
-                      <CheckCircle2 className="mr-1 h-3 w-3" />
+                      <CheckCircle2 className="me-1 h-3 w-3" />
                     ) : (
-                      <CircleHelp className="mr-1 h-3 w-3" />
+                      <CircleHelp className="me-1 h-3 w-3" />
                     )}
                     {topic.qaStatus === "solved"
                       ? t("component.topicList.qaSolved")
@@ -142,9 +142,9 @@ export function TopicListItem({
                   href={topicHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="line-clamp-1 min-w-0 text-sm font-medium break-all text-foreground hover:text-primary"
+                  className="line-clamp-1 min-w-0 text-sm font-medium break-all rtl:break-normal rtl:wrap-anywhere text-foreground hover:text-primary"
                 >
-                  {compactTitle}
+                  <bdi>{compactTitle}</bdi>
                 </Link>
               </div>
               <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-4 text-muted-foreground">
@@ -225,20 +225,20 @@ export function TopicListItem({
               href={topicHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-[15px] leading-6 font-semibold break-all text-foreground sm:text-base"
+              className="block text-[15px] leading-6 font-semibold break-all rtl:break-normal rtl:wrap-anywhere text-foreground sm:text-base"
             >
               {topic.type === 2 ? (
                 <span
-                  className={`relative -top-px mr-1 inline-flex h-5 items-center align-middle whitespace-nowrap rounded-md px-2 text-[11px] leading-none font-medium ring-1 ${
+                  className={`relative -top-px me-1 inline-flex h-5 items-center align-middle whitespace-nowrap rounded-md px-2 text-[11px] leading-none font-medium ring-1 ${
                     topic.qaStatus === "solved"
                       ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
                       : "bg-amber-50 text-amber-700 ring-amber-200"
                   }`}
                 >
                   {topic.qaStatus === "solved" ? (
-                    <CheckCircle2 className="mr-1 h-3 w-3" />
+                    <CheckCircle2 className="me-1 h-3 w-3" />
                   ) : (
-                    <CircleHelp className="mr-1 h-3 w-3" />
+                    <CircleHelp className="me-1 h-3 w-3" />
                   )}
                   {topic.qaStatus === "solved"
                     ? t("component.topicList.qaSolved")
@@ -246,20 +246,20 @@ export function TopicListItem({
                 </span>
               ) : null}
               {topic.type === 2 && topic.bountyScore ? (
-                <span className="relative -top-px mr-1 inline-flex h-5 items-center align-middle whitespace-nowrap rounded-md bg-amber-100 px-2 text-[11px] leading-none font-medium text-amber-800 ring-1 ring-amber-200">
+                <span className="relative -top-px me-1 inline-flex h-5 items-center align-middle whitespace-nowrap rounded-md bg-amber-100 px-2 text-[11px] leading-none font-medium text-amber-800 ring-1 ring-amber-200">
                   {t("pages.topic.detail.bountyLabel", {
                     score: topic.bountyScore,
                   })}
                 </span>
               ) : null}
-              {topic.title}
+              <bdi>{topic.title}</bdi>
             </Link>
             {topic.summary ? (
               <Link
                 href={topicHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="line-clamp-3 block text-[15px] leading-6 break-all text-muted-foreground hover:text-foreground/80 sm:text-sm sm:leading-normal"
+                className="line-clamp-3 block text-[15px] leading-6 break-all rtl:break-normal rtl:wrap-anywhere text-muted-foreground hover:text-foreground/80 sm:text-sm sm:leading-normal rtl:[unicode-bidi:plaintext]"
               >
                 {topic.summary}
               </Link>
@@ -272,7 +272,7 @@ export function TopicListItem({
                 href={topicHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="line-clamp-3 block text-[15px] leading-6 break-all whitespace-pre-line text-foreground sm:text-sm sm:leading-normal"
+                className="line-clamp-3 block text-[15px] leading-6 break-all rtl:break-normal rtl:wrap-anywhere whitespace-pre-line text-foreground sm:text-sm sm:leading-normal rtl:[unicode-bidi:plaintext]"
               >
                 {topic.content}
               </Link>
@@ -328,7 +328,7 @@ export function TopicListItem({
             </Link>
           ) : null}
         </div>
-        <div className="ml-auto flex items-center gap-4 text-xs text-muted-foreground">
+        <div className="ms-auto flex items-center gap-4 text-xs text-muted-foreground">
           <TopicLikeButton
             topicId={topic.id}
             initialLiked={topic.liked}

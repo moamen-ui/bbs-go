@@ -56,7 +56,7 @@ export function UserProfileCard({
                 href={`/user/${user.id}`}
                 className="text-foreground hover:underline"
               >
-                {displayName(user)}
+                <bdi>{displayName(user)}</bdi>
               </Link>
             </span>
             {user.level !== undefined && user.level !== null ? (

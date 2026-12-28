@@ -396,7 +396,7 @@ function SimpleTopicEditor({
                 />
                 <button
                   type="button"
-                  className="absolute top-1 right-1 hidden rounded bg-black/50 p-0.5 text-white group-hover:block"
+                  className="absolute top-1 end-1 hidden rounded bg-black/50 p-0.5 text-white group-hover:block"
                   onClick={() =>
                     onImageListChange(
                       imageList.filter((_, imageIndex) => imageIndex !== index)

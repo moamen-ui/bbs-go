@@ -113,7 +113,7 @@ function SigninFormContent({
 
   return (
     <div className="signin-card mx-auto max-w-[600px]">
-      <div className="py-2 break-all">
+      <div className="py-2 break-all rtl:break-normal rtl:wrap-anywhere">
         {accountMethods.length === 1 ? (
           <div className="login-title">
             {method === "sms" ? (
@@ -370,7 +370,7 @@ function SmsLoginForm({ redirect }: { redirect?: string }) {
         <input type="hidden" name="redirect" value={redirect || ""} />
         <input type="hidden" name="smsId" value={smsId} />
         <div className="space-y-2">
-          <div className="phone-input-wrapper">
+          <div className="phone-input-wrapper" dir="ltr">
             <span className="phone-prefix">+86</span>
             <input
               name="phoneDisplay"
@@ -400,7 +400,7 @@ function SmsLoginForm({ redirect }: { redirect?: string }) {
               onClick={() => sendFormRef.current?.requestSubmit()}
             >
               {smsTimeout > 0
-                ? `${smsTimeout} s`
+                ? <bdi>{smsTimeout} s</bdi>
                 : t("user.signin.sms.getSmsCode")}
             </Button>
           </div>
@@ -453,7 +453,7 @@ function ThirdPartyLogin({
             <img
               src="/wechat.svg"
               alt="WeChat"
-              className="weixin-icon mr-2 h-4 w-4"
+              className="weixin-icon me-2 h-4 w-4"
             />
             {t("user.signin.weixinLogin")}
           </Button>
@@ -542,7 +542,7 @@ function ProviderIcon({
   if (provider === "github") {
     return (
       <svg
-        className="mr-2 h-5 w-5"
+        className="me-2 h-5 w-5"
         viewBox="0 0 24 24"
         fill="currentColor"
         aria-hidden="true"
@@ -557,7 +557,7 @@ function ProviderIcon({
   }
   return (
     <svg
-      className="mr-2 h-5 w-5"
+      className="me-2 h-5 w-5"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"

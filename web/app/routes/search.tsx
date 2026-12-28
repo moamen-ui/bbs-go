@@ -149,7 +149,7 @@ export default function SearchRoute() {
         <form onSubmit={submitSearch}>
           <div className="flex flex-col gap-2 sm:flex-row">
             <div className="flex h-11 min-w-0 flex-1 items-center rounded-lg border border-input bg-muted/30 px-3 transition-colors focus-within:border-ring focus-within:bg-background focus-within:ring-3 focus-within:ring-ring/20">
-              <Search className="mr-2 size-4 shrink-0 text-muted-foreground" />
+              <Search className="me-2 size-4 shrink-0 text-muted-foreground" />
               <Input
                 value={searchKeyword}
                 type="text"

@@ -143,14 +143,14 @@ export function CategorySelector({
     <div className="node-selector">
       <Button type="button" variant="outline" size={triggerSize} className={triggerClass} onClick={() => setOpen(true)}>
         <span className="truncate">{triggerText}</span>
-        {triggerIcon === "right" ? <ChevronRight className="h-4 w-4 opacity-70" /> : <ChevronsUpDown className="h-4 w-4 opacity-60" />}
+        {triggerIcon === "right" ? <ChevronRight className="h-4 w-4 opacity-70 rtl:rotate-180" /> : <ChevronsUpDown className="h-4 w-4 opacity-60" />}
       </Button>
 
       <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
           <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:max-w-lg">
-            <div className="flex flex-col space-y-1.5 text-center sm:text-left">
+            <div className="flex flex-col space-y-1.5 text-center sm:text-start">
               <DialogPrimitive.Title className="text-lg leading-none font-semibold tracking-tight">
                 {t("pages.topic.categorySelector.title")}
               </DialogPrimitive.Title>
@@ -188,10 +188,10 @@ export function CategorySelector({
                       data-node-id={node.id}
                       data-selected={Number(value) === Number(node.id)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm transition-colors hover:bg-muted/60",
+                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-start text-sm transition-colors hover:bg-muted/60",
                         Number(value) === Number(node.id) && "bg-muted text-primary",
                         node.level === 1 && "font-medium text-foreground",
-                        node.level === 2 && "pl-7 text-muted-foreground"
+                        node.level === 2 && "ps-7 text-muted-foreground"
                       )}
                       onClick={() => selectCategory(node)}
                     >
@@ -203,7 +203,7 @@ export function CategorySelector({
                           ) : null}
                         </span>
                       </span>
-                      {Number(value) === Number(node.id) ? <Check className="ml-2 h-4 w-4 shrink-0" /> : null}
+                      {Number(value) === Number(node.id) ? <Check className="ms-2 h-4 w-4 shrink-0" /> : null}
                     </button>
                   ))}
                   {!filteredNodes.length ? (
@@ -215,7 +215,7 @@ export function CategorySelector({
               </ScrollArea>
             </div>
 
-            <DialogPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none">
+            <DialogPrimitive.Close className="absolute top-4 end-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none">
               <X className="h-4 w-4" />
               <span className="sr-only">Close</span>
             </DialogPrimitive.Close>

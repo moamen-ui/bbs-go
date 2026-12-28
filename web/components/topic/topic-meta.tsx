@@ -23,14 +23,14 @@ export function TopicMeta({
   return (
     <div className="mt-2.5 flex items-center justify-between gap-3">
       <div className="flex min-w-0 flex-1">
-        <div className="mr-2.5 shrink-0">
+        <div className="me-2.5 shrink-0">
           <UserAvatar user={topic.user} size={40} />
         </div>
         <div className="min-w-0">
           <div className="mb-0.5">
             <Link
               href={`/user/${topic.user.id}`}
-              className="block overflow-hidden text-sm text-ellipsis whitespace-nowrap text-muted-foreground hover:text-primary"
+              className="block overflow-hidden text-sm text-ellipsis whitespace-nowrap text-muted-foreground hover:text-primary rtl:[unicode-bidi:plaintext] rtl:text-right"
             >
               {displayName}
             </Link>
@@ -40,7 +40,7 @@ export function TopicMeta({
               <span>
                 {t("pages.topic.detail.publishedAt")}{" "}
                 <time dateTime={new Date(topic.createTime).toISOString()}>
-                  {prettyDate(topic.createTime, t)}
+                  <bdi>{prettyDate(topic.createTime, t)}</bdi>
                 </time>
               </span>
             ) : null}
@@ -53,9 +53,9 @@ export function TopicMeta({
                 }`}
               >
                 {topic.qaStatus === "solved" ? (
-                  <CheckCircle2 className="mr-1 h-3 w-3" />
+                  <CheckCircle2 className="me-1 h-3 w-3" />
                 ) : (
-                  <CircleHelp className="mr-1 h-3 w-3" />
+                  <CircleHelp className="me-1 h-3 w-3" />
                 )}
                 {topic.qaStatus === "solved"
                   ? t("pages.topic.detail.qaSolved")
@@ -72,7 +72,7 @@ export function TopicMeta({
             {topic.ipLocation ? (
               <span className="text-xs">
                 {t("pages.topic.detail.ipLocation")}
-                {topic.ipLocation}
+                <bdi>{topic.ipLocation}</bdi>
               </span>
             ) : null}
           </div>

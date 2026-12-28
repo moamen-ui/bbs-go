@@ -104,7 +104,7 @@ export function TasksPageContent({
                 {t("user.tasks.title")}
               </h1>
               <span className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                {stats.completed} / {stats.total}
+                <bdi dir="ltr">{stats.completed} / {stats.total}</bdi>
               </span>
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -206,7 +206,7 @@ function TaskCard({ task }: { task: TaskInfo }) {
         className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition hover:opacity-90"
         href={task.actionUrl}
       >
-        <ArrowRight className="h-3.5 w-3.5" />
+        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
         {task.btnName || t("user.tasks.actions.go")}
       </Link>
     ) : (
@@ -215,7 +215,7 @@ function TaskCard({ task }: { task: TaskInfo }) {
         className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition hover:opacity-90"
         onClick={() => msgSignIn()}
       >
-        <ArrowRight className="h-3.5 w-3.5" />
+        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
         {task.btnName || t("user.tasks.actions.go")}
       </button>
     )
@@ -224,7 +224,7 @@ function TaskCard({ task }: { task: TaskInfo }) {
       className="inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium opacity-0"
       aria-hidden="true"
     >
-      <ArrowRight className="h-3.5 w-3.5" />
+      <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
       {t("user.tasks.actions.go")}
     </span>
   )

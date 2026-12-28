@@ -301,7 +301,7 @@ export function UserBadgesClientPage() {
                   </div>
                 )}
                 {badge.worn ? (
-                  <span className="absolute -top-1 -right-4 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="absolute -top-1 -end-4 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
                     {t("component.userBadges.worn")}
                   </span>
                 ) : null}
@@ -318,7 +318,7 @@ export function UserBadgesClientPage() {
               {badge.owned && badge.obtainTime ? (
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   {t("component.userBadges.obtainedAt")}{" "}
-                  {formatDate(badge.obtainTime, "yyyy-MM-dd")}
+                  <bdi>{formatDate(badge.obtainTime, "yyyy-MM-dd")}</bdi>
                 </span>
               ) : !badge.owned ? (
                 <span className="text-[11px] text-slate-400 dark:text-slate-500">

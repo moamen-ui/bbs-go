@@ -30,17 +30,17 @@ export function FavoriteList({
             <div>
               <div className="favorite-title">
                 <a href={item.url || "#"} target="_blank" rel="noreferrer">
-                  {item.title}
+                  <bdi>{item.title}</bdi>
                 </a>
               </div>
               {item.content ? (
-                <div className="favorite-summary">{item.content}</div>
+                <div className="favorite-summary rtl:[unicode-bidi:plaintext]">{item.content}</div>
               ) : null}
               <div className="favorite-meta">
                 {item.user ? (
                   <span className="favorite-meta-item">
                     <Link href={`/user/${item.user.id}`}>
-                      {item.user.nickname || item.user.username}
+                      <bdi>{item.user.nickname || item.user.username}</bdi>
                     </Link>
                   </span>
                 ) : null}
@@ -88,11 +88,11 @@ export function MessageList({
                 target="_blank"
                 className="text-sm font-semibold text-primary underline-offset-2 hover:underline"
               >
-                {message.from.nickname}
+                <bdi>{message.from.nickname}</bdi>
               </Link>
             ) : (
               <span className="text-sm font-semibold text-primary">
-                {message.from?.nickname}
+                <bdi>{message.from?.nickname}</bdi>
               </span>
             )}
             <span className="text-xs leading-none text-muted-foreground">
@@ -100,28 +100,28 @@ export function MessageList({
             </span>
             {message.createTime ? (
               <span className="text-xs whitespace-nowrap text-muted-foreground">
-                {prettyDate(message.createTime, t)}
+                <bdi>{prettyDate(message.createTime, t)}</bdi>
               </span>
             ) : null}
             {message.title ? (
-              <span className="max-w-full rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] leading-4 font-medium break-all text-muted-foreground">
+              <span className="max-w-full rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] leading-4 font-medium break-all rtl:break-normal rtl:wrap-anywhere text-muted-foreground">
                 {message.title}
               </span>
             ) : null}
           </div>
           <div className="mt-2 space-y-2">
             {message.content ? (
-              <div className="text-sm leading-6 break-words whitespace-pre-line text-foreground">
+              <div className="text-sm leading-6 break-words whitespace-pre-line text-foreground rtl:[unicode-bidi:plaintext]">
                 {message.content}
               </div>
             ) : null}
             {message.quoteContent ? (
-              <div className="relative rounded-md border border-border/70 bg-muted/40 px-3 py-2 pr-8">
+              <div className="relative rounded-md border border-border/70 bg-muted/40 px-3 py-2 pe-8">
                 <MessageSquareQuote
                   size={12}
-                  className="absolute top-2 right-2 text-muted-foreground/70"
+                  className="absolute top-2 end-2 text-muted-foreground/70"
                 />
-                <div className="text-xs leading-5 break-words text-muted-foreground">
+                <div className="text-xs leading-5 break-words text-muted-foreground rtl:[unicode-bidi:plaintext]">
                   {message.quoteContent}
                 </div>
               </div>
@@ -134,7 +134,7 @@ export function MessageList({
                 className="inline-flex items-center gap-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
               >
                 {t("user.messages.viewDetails")}
-                <ChevronRight size={12} />
+                <ChevronRight size={12} className="rtl:rotate-180" />
               </a>
             ) : null}
           </div>

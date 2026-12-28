@@ -19,7 +19,7 @@ export function UserFollowList({ users }: { users: UserSummary[] }) {
           <div className="user-follow-item-info">
             <div className="nickname">
               <Link href={`/user/${item.id}`}>
-                {item.nickname || item.username || `#${item.id}`}
+                <bdi>{item.nickname || item.username || `#${item.id}`}</bdi>
               </Link>
             </div>
             <div className="description">{item.description}</div>

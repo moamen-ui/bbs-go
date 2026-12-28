@@ -12,7 +12,7 @@ export function ProfileBackLink() {
 
   return (
     <Link href={`/user/${user.id}`} className="space-x-2">
-      <ArrowLeft className="inline-block h-4 w-4" />
+      <ArrowLeft className="inline-block h-4 w-4 rtl:rotate-180" />
       <span>{t("user.profile.backToProfile")}</span>
     </Link>
   )
