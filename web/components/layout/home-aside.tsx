@@ -12,6 +12,7 @@ import type { Badge, CheckInInfo, UserSummary } from "@/lib/api/types"
 import type { FriendLink } from "@/lib/api/misc"
 import type { TFunction } from "@/lib/i18n"
 import { useI18n } from "@/lib/i18n/provider"
+import { useDirection } from "@/components/ui/direction"
 
 function displayName(user: UserSummary) {
   return user.nickname || user.username || "User"
@@ -36,12 +37,13 @@ function WidgetCard({
           ) : null}
         </div>
       ) : null}
-      <div className="py-2 break-all">{children}</div>
+      <div className="py-2 break-all rtl:break-normal rtl:wrap-anywhere">{children}</div>
     </section>
   )
 }
 
 function SiteNotice({ title, content }: { title: string; content?: string }) {
+  const dir = useDirection()
   if (!content) {
     return null
   }
@@ -50,6 +52,7 @@ function SiteNotice({ title, content }: { title: string; content?: string }) {
     <WidgetCard title={title}>
       <div
         className="prose prose-sm max-w-none text-sm text-muted-foreground"
+        dir={dir === "rtl" ? "auto" : undefined}
         dangerouslySetInnerHTML={{ __html: content }}
       />
     </WidgetCard>
@@ -78,12 +81,12 @@ function ScoreRank({
             className="flex list-none items-center border-b py-2.5 text-[13px] last:border-b-0"
           >
             <UserAvatar user={user} size={35} />
-            <div className="ml-[9px] w-full text-xs leading-[1.4]">
+            <div className="ms-[9px] w-full text-xs leading-[1.4]">
               <Link
                 href={`/user/${user.id}`}
                 className="block text-sm leading-5 text-foreground hover:text-sky-500/80"
               >
-                {displayName(user)}
+                <bdi>{displayName(user)}</bdi>
               </Link>
               <p className="block text-[11px] leading-5 text-muted-foreground">
                 {user.topicCount ?? 0} {t("component.scoreRank.topic")}{" "}
@@ -92,8 +95,8 @@ function ScoreRank({
               </p>
             </div>
             <div className="w-[120px]">
-              <span className="float-right inline-flex h-[21px] items-center rounded-xl bg-muted px-1.5 text-xs leading-[21px] text-muted-foreground [text-shadow:0_0_1px_#fff]">
-                <Trophy className="mr-[3px] size-3" />
+              <span className="float-end inline-flex h-[21px] items-center rounded-xl bg-muted px-1.5 text-xs leading-[21px] text-muted-foreground [text-shadow:0_0_1px_#fff]">
+                <Trophy className="me-[3px] size-3" />
                 <span>{user.score ?? 0}</span>
               </span>
             </div>

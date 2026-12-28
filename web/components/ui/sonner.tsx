@@ -1,16 +1,19 @@
 "use client"
 
 import { useTheme } from "next-themes"
+import { useDirection } from "@/components/ui/direction"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
+  const dir = useDirection()
 
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      dir={dir}
       icons={{
         success: (
           <CircleCheckIcon className="size-4" />

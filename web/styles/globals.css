@@ -152,3 +152,45 @@
     @apply font-sans;
   }
 }
+
+/* Arabic letters join: use system fonts that have them and never space them out. */
+:root:lang(ar) {
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, Arial,
+    sans-serif;
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-widest: 0em;
+}
+
+@layer base {
+  [dir="rtl"] :is(pre, code, kbd, samp) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  [dir="rtl"] pre {
+    text-align: left;
+  }
+
+  [dir="rtl"]
+    input:not([dir="ltr"]):is(
+      [type="email"],
+      [type="url"],
+      [type="tel"],
+      [type="password"],
+      [type="number"]
+    ) {
+    direction: ltr;
+    text-align: right;
+  }
+
+  [dir="rtl"] textarea {
+    unicode-bidi: plaintext;
+  }
+
+  [dir="rtl"] .truncate {
+    unicode-bidi: plaintext;
+    text-align: right;
+  }
+}

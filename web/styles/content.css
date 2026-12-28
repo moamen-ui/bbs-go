@@ -39,7 +39,7 @@
   .bbs-content ul,
   .bbs-content ol {
     margin: 1rem 0;
-    padding-left: 1.5rem;
+    padding-inline-start: 1.5rem;
   }
 
   .bbs-content ul {
@@ -88,8 +88,9 @@
 
   .bbs-content blockquote {
     margin: 1rem 0;
-    border-left: 4px solid var(--border);
-    border-radius: 0 6px 6px 0;
+    border-inline-start: 4px solid var(--border);
+    border-start-end-radius: 6px;
+    border-end-end-radius: 6px;
     background: var(--muted);
     padding: 0.25rem 1rem;
     color: var(--muted-foreground);
@@ -106,6 +107,10 @@
   .bbs-content td {
     border-bottom: 1px solid var(--border);
     padding: 0.75rem 1rem;
-    text-align: left;
+    text-align: start;
+  }
+
+  [dir="rtl"] .bbs-content :is(h1, h2, h3, h4, h5, h6, p, li, th, td) {
+    unicode-bidi: plaintext;
   }
 }

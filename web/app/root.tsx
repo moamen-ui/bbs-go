@@ -19,6 +19,7 @@ import {
 } from "@/components/install/install-required-fallback"
 import { LayoutChrome } from "@/components/layout/layout-chrome"
 import { ThemeProvider } from "@/components/theme-provider"
+import { DirectionProvider } from "@/components/ui/direction"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import {
@@ -26,6 +27,7 @@ import {
   routeApiFetch as apiFetch,
 } from "@/lib/api/client"
 import type { SiteConfig, UserSummary } from "@/lib/api/types"
+import { localeDirection } from "@/lib/i18n/direction"
 import { I18nProvider } from "@/lib/i18n/provider"
 import {
   getRenderableScriptInjections,
@@ -102,8 +104,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
     rootData?.config?.scriptInjections
   )
 
+  const locale = rootData?.locale || "en-US"
+
   return (
-    <html lang={rootData?.locale || "en-US"}>
+    <html lang={locale} dir={localeDirection(locale)}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -213,11 +217,18 @@ function SiteI18nProvider({ children }: { children: React.ReactNode }) {
   const config = useAppConfig()
   const locale = normalizeLocale(config?.language)
 
+  const dir = localeDirection(locale)
+
   React.useEffect(() => {
     document.documentElement.lang = locale
-  }, [locale])
+    document.documentElement.dir = dir
+  }, [dir, locale])
 
-  return <I18nProvider locale={locale}>{children}</I18nProvider>
+  return (
+    <DirectionProvider dir={dir}>
+      <I18nProvider locale={locale}>{children}</I18nProvider>
+    </DirectionProvider>
+  )
 }
 
 function RootContent() {

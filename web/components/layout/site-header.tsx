@@ -59,6 +59,7 @@ import { userCanAccessDashboard } from "@/lib/auth/roles"
 import type { TFunction } from "@/lib/i18n"
 import { useI18n } from "@/lib/i18n/provider"
 import { cn } from "@/lib/utils"
+import { useDirection } from "@/components/ui/direction"
 
 function getUserName(user: UserSummary) {
   return user.nickname || user.username || "User"
@@ -203,7 +204,7 @@ function DesktopNav({ navs }: { navs: SiteNav[] }) {
                   >
                     {nav.title}
                     <ChevronDown
-                      className="relative top-px ml-1 size-3 transition duration-300"
+                      className="relative top-px ms-1 size-3 transition duration-300"
                       aria-hidden="true"
                     />
                   </button>
@@ -294,13 +295,13 @@ function UserMenu({
               href={`/user/${user.id}`}
               className="flex cursor-pointer items-center"
             >
-              <User className="mr-2 h-4 w-4" />
+              <User className="me-2 h-4 w-4" />
               {t("common.header.profile")}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/tasks" className="flex cursor-pointer items-center">
-              <ListChecks className="mr-2 h-4 w-4" />
+              <ListChecks className="me-2 h-4 w-4" />
               {t("common.header.tasks")}
             </Link>
           </DropdownMenuItem>
@@ -309,7 +310,7 @@ function UserMenu({
               href="/user/favorites"
               className="flex cursor-pointer items-center"
             >
-              <Heart className="mr-2 h-4 w-4" />
+              <Heart className="me-2 h-4 w-4" />
               {t("common.header.favorites")}
             </Link>
           </DropdownMenuItem>
@@ -318,7 +319,7 @@ function UserMenu({
               href="/user/profile"
               className="flex cursor-pointer items-center"
             >
-              <Settings className="mr-2 h-4 w-4" />
+              <Settings className="me-2 h-4 w-4" />
               {t("common.header.editProfile")}
             </Link>
           </DropdownMenuItem>
@@ -330,7 +331,7 @@ function UserMenu({
                 rel="noopener noreferrer"
                 className="flex cursor-pointer items-center"
               >
-                <LayoutDashboard className="mr-2 h-4 w-4" />
+                <LayoutDashboard className="me-2 h-4 w-4" />
                 {t("common.header.dashboard")}
               </Link>
             </DropdownMenuItem>
@@ -344,7 +345,7 @@ function UserMenu({
               confirmSignout()
             }}
           >
-            <LogOut className="mr-2 h-4 w-4" />
+            <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
             {t("common.header.logout")}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -374,6 +375,7 @@ function MobileMenu({
   showColorModeToggle: boolean
   onSignedOut: () => void
 }) {
+  const dir = useDirection()
   const router = useRouter()
   const fullPath = useCurrentFullPath()
   const [open, setOpen] = React.useState(false)
@@ -420,7 +422,7 @@ function MobileMenu({
         </Button>
       </SheetTrigger>
       <SheetContent
-        side="right"
+        side={dir === "rtl" ? "left" : "right"}
         className="w-[300px] sm:w-[400px]"
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
@@ -432,7 +434,7 @@ function MobileMenu({
                 <p className="truncate text-sm font-medium">
                   {getUserName(user)}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground rtl:[unicode-bidi:plaintext]">
                   {user.description}
                 </p>
               </div>
@@ -446,7 +448,7 @@ function MobileMenu({
                   <div className="flex flex-col">
                     <button
                       type="button"
-                      className="flex items-center justify-between px-3 py-2.5 text-left text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+                      className="flex items-center justify-between px-3 py-2.5 text-start text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
                       onClick={() => toggleMobileNav(index)}
                     >
                       <span>{nav.title}</span>
@@ -513,7 +515,7 @@ function MobileMenu({
                   href={`/user/${user.id}`}
                   className="flex items-center rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
-                  <User className="mr-3 h-4 w-4" />
+                  <User className="me-3 h-4 w-4" />
                   {t("common.header.profile")}
                 </Link>
               </SheetClose>
@@ -522,7 +524,7 @@ function MobileMenu({
                   href="/user/favorites"
                   className="flex items-center rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
-                  <Heart className="mr-3 h-4 w-4" />
+                  <Heart className="me-3 h-4 w-4" />
                   {t("common.header.favorites")}
                 </Link>
               </SheetClose>
@@ -531,7 +533,7 @@ function MobileMenu({
                   href="/tasks"
                   className="flex items-center rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
-                  <ListChecks className="mr-3 h-4 w-4" />
+                  <ListChecks className="me-3 h-4 w-4" />
                   {t("common.header.tasks")}
                 </Link>
               </SheetClose>
@@ -540,7 +542,7 @@ function MobileMenu({
                   href="/user/profile"
                   className="flex items-center rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
-                  <Settings className="mr-3 h-4 w-4" />
+                  <Settings className="me-3 h-4 w-4" />
                   {t("common.header.editProfile")}
                 </Link>
               </SheetClose>
@@ -550,7 +552,7 @@ function MobileMenu({
                 disabled={pending}
                 onClick={confirmSignout}
               >
-                <LogOut className="mr-2 h-4 w-4" />
+                <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
                 {t("common.header.logout")}
               </Button>
             </div>

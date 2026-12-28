@@ -169,7 +169,7 @@ function SearchInputContent({
       </form>
 
       {showHistories ? (
-        <div className="absolute top-full left-0 z-50 mt-1 w-72 animate-in duration-200 slide-in-from-top-2">
+        <div className="absolute top-full start-0 z-50 mt-1 w-72 animate-in duration-200 slide-in-from-top-2">
           <div className="overflow-hidden rounded-lg border border-border bg-popover shadow-lg">
             {histories.map((item, index) => (
               <div
@@ -183,11 +183,11 @@ function SearchInputContent({
               >
                 <button
                   type="button"
-                  className="flex flex-1 cursor-pointer items-center text-left text-xs text-foreground"
+                  className="flex flex-1 cursor-pointer items-center text-start text-xs text-foreground"
                   onClick={() => historyItemClick(item)}
                 >
-                  <Clock className="mr-2 h-3 w-3 opacity-50" />
-                  {item}
+                  <Clock className="me-2 h-3 w-3 opacity-50" />
+                  <bdi>{item}</bdi>
                 </button>
                 <Button
                   type="button"

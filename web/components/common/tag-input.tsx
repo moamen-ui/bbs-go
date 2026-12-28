@@ -125,13 +125,13 @@ export function TagInput({
         }}
       >
         {value.map((tag) => (
-          <Badge key={tag} variant="secondary" className="h-6 rounded-sm pr-1">
+          <Badge key={tag} variant="secondary" className="h-6 rounded-sm pe-1">
             <span>{tag}</span>
             <Button
               type="button"
               variant="ghost"
               size="icon-xs"
-              className="-mr-1 h-5 w-5 opacity-60 hover:bg-transparent hover:text-destructive hover:opacity-100"
+              className="-me-1 h-5 w-5 opacity-60 hover:bg-transparent hover:text-destructive hover:opacity-100"
               onClick={() => onChange(value.filter((item) => item !== tag))}
             >
               <X className="h-3 w-3" />
@@ -182,7 +182,7 @@ export function TagInput({
                 key={tag}
                 type="button"
                 className={cn(
-                  "flex w-full cursor-default items-center rounded-sm px-2 py-1.5 text-left text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground",
+                  "flex w-full cursor-default items-center rounded-sm px-2 py-1.5 text-start text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground",
                   index === selectIndex && "bg-accent text-accent-foreground"
                 )}
                 onMouseDown={(event) => event.preventDefault()}

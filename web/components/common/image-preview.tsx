@@ -4,6 +4,7 @@ import * as React from "react"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useDirection } from "@/components/ui/direction"
 
 type PreviewImage = string | { src?: string; preview?: string }
 
@@ -140,7 +141,7 @@ function ImagePreviewDialog({
       </div>
       {images.length > 1 ? (
         <>
-          <div className="fixed bottom-4 left-1/2 z-10 -translate-x-1/2 rounded bg-white/20 px-3 py-1 text-sm text-white">
+          <div dir="ltr" className="fixed bottom-4 left-1/2 z-10 -translate-x-1/2 rounded bg-white/20 px-3 py-1 text-sm text-white">
             {currentIndex + 1} / {images.length}
           </div>
           <div className="fixed top-4 left-1/2 z-10 -translate-x-1/2 rounded bg-white/20 px-3 py-1 text-xs text-white opacity-70 md:hidden">
@@ -200,6 +201,7 @@ export function HtmlImagePreview({
   className?: string
 }) {
   const rootRef = React.useRef<HTMLDivElement>(null)
+  const dir = useDirection()
   const [preview, setPreview] = React.useState<{
     images: string[]
     index: number
@@ -211,6 +213,7 @@ export function HtmlImagePreview({
         ref={rootRef}
         className={className}
         dangerouslySetInnerHTML={{ __html: html }}
+        dir={dir === "rtl" ? "auto" : undefined}
         onClick={(event) => {
           const target = event.target
           if (!(target instanceof HTMLImageElement)) {

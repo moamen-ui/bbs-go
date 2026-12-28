@@ -546,7 +546,8 @@ function updateSlashMenuPosition(element: HTMLElement, clientRect?: (() => DOMRe
   const offset = 6
   const popupWidth = element.offsetWidth || 320
   const popupHeight = element.offsetHeight || 360
-  let left = rect.left
+  let left =
+    document.documentElement.dir === "rtl" ? rect.right - popupWidth : rect.left
   let top = rect.bottom + offset
 
   if (left + popupWidth + gap > window.innerWidth) {

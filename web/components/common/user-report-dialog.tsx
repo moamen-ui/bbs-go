@@ -88,7 +88,7 @@ export function UserReportDialog({
               <button
                 key={reason}
                 type="button"
-                className={`flex min-h-9 items-center rounded-md border px-3 text-left text-sm transition-colors ${
+                className={`flex min-h-9 items-center rounded-md border px-3 text-start text-sm transition-colors ${
                   reportReason === reason
                     ? "border-primary bg-primary/10 text-foreground"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
