@@ -93,7 +93,7 @@ docker compose -f /opt/bbs-go/docker-compose.yml up -d --no-deps
 - **Lightweight but complete**: Cover discussions, Q&A, articles, profiles, search, and admin workflows without a heavy enterprise stack.
 - **Community engagement included**: Tasks, points, EXP, levels, rankings, and badges help communities create repeat engagement loops when needed.
 - **Operations ready**: Manage users, content, reports, keyword filters, roles, site settings, and audit logs from the dashboard.
-- **International by default**: Built-in `en-US` and `zh-CN` UI and server-message support.
+- **International by default**: Built-in `en-US`, `zh-CN` and `ar-EG` (Arabic, right-to-left) UI and server-message support.
 
 ## Typical Use Cases
 
@@ -184,12 +184,13 @@ More English screenshots and short product GIFs are planned for the overseas lau
 
 ## Internationalization
 
-bbs-go includes English and Simplified Chinese language support:
+bbs-go includes English, Simplified Chinese and Arabic language support:
 
 - `en-US`
 - `zh-CN`
+- `ar-EG` (العربية, right-to-left)
 
-The admin dashboard and server-side messages are designed for English and Simplified Chinese deployments.
+The admin dashboard and server-side messages are designed for English, Simplified Chinese and Arabic deployments.
 
 ## License and Commercial Use
 
